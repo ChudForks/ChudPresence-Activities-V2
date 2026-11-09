@@ -1,10 +1,10 @@
 {
-  "repository": "ChudForks/ChudPresenceSolo-Chromium-Activity-Lab",
-  "revision": "c1fc6e410525a3d3c6a04267ae68ab87e34eba1a",
+  "repository": "ChudForks/ChudPresence",
+  "revision": "6a2e8bbaaa05fee57dbe5bf118c592a06c52e604",
   "files": {
     "ACTIVITY_API_V2.md": {
       "source": "extension/ACTIVITY_API_V2.md",
-      "sha256": "57e2f1180e691e85eba4035182c5ceddb8c8d19bdcb25e3112fa459c3098423f"
+      "sha256": "31780fb23de686f465c631c4e66e3927adc92031be094231331a41d6f38a211e"
     },
     "schemas/activity-report.schema.json": {
       "source": "schemas/activity-v2-report.schema.json",
@@ -36,7 +36,7 @@
     },
     "sdk/activity-v2-page.js": {
       "source": "extension/core/activity-v2-page.js",
-      "sha256": "398bc63740ce57e25f3d83a6dea49c6de8730682d808955d6d4ab0e7815a9ecc"
+      "sha256": "1914021c3b6ed253e5dcac9b32735819d22864c37876f663fd82983b810f0c8f"
     }
   }
 }

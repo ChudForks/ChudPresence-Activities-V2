@@ -20,5 +20,5 @@ for (const [local, source] of Object.entries(paths)) {
   files[local] = { source, sha256: digest(value) };
 }
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: upstream, encoding: 'utf8' }).trim();
-await fs.writeFile(path.join(root, 'sdk/upstream.json'), `${JSON.stringify({ repository: 'ChudForks/ChudPresenceSolo-Chromium-Activity-Lab', revision, files }, null, 2)}\n`);
+await fs.writeFile(path.join(root, 'sdk/upstream.json'), `${JSON.stringify({ repository: 'ChudForks/ChudPresence', revision, files }, null, 2)}\n`);
 console.log('Refreshed the V2 SDK snapshot. Review the copied contract and validator changes before committing.');

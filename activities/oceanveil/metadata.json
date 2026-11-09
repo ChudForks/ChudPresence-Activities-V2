@@ -1,0 +1,85 @@
+{
+  "id": "oceanveil",
+  "name": "OceanVeil",
+  "description": "Show OceanVeil anime, episode titles, artwork, playback progress, and public catalog browsing.",
+  "version": "1.0.1",
+  "apiVersion": 2,
+  "minExtensionVersion": "2.0.5",
+  "author": { "name": "ChudPresence" },
+  "category": "video",
+  "defaultMediaKind": "episode",
+  "aliases": ["Ocean Veil"],
+  "tags": ["anime", "streaming", "video"],
+  "serviceUrl": "https://oceanveil.net/",
+  "matches": ["https://oceanveil.net/*"],
+  "excludeMatches": [
+    "https://oceanveil.net/user/*",
+    "https://oceanveil.net/auth/*",
+    "https://oceanveil.net/login*",
+    "https://oceanveil.net/sign*",
+    "https://oceanveil.net/password*",
+    "https://oceanveil.net/plans*",
+    "https://oceanveil.net/payment*",
+    "https://oceanveil.net/checkout*",
+    "https://oceanveil.net/support*"
+  ],
+  "entry": "activity.js",
+  "icon": "icon.png",
+  "frames": "top",
+  "network": [],
+  "presence": { "kind": "video", "navigationGraceMs": 4000 },
+  "settingsUi": {
+    "statusLabels": { "app": "OceanVeil", "artist": "Series", "track": "Episode" }
+  },
+  "pageAccess": {
+    "url": true,
+    "media": true,
+    "queryParameters": ["episode", "q"],
+    "selectors": {
+      "brand": {
+        "selector": ".q-toolbar img[alt=\"logo\"]",
+        "read": "attribute",
+        "attribute": "src",
+        "all": true
+      },
+      "title": { "selector": "main .anime-title-heading", "read": "text" },
+      "series": {
+        "selector": "main .anime-title-details-layout__section:has(> .anime-episode-heading) > p.text-cinnamon-grey-5",
+        "read": "text"
+      },
+      "episodeHeading": { "selector": "main .anime-episode-heading", "read": "text" },
+      "activeNumber": {
+        "selector": "main .playable-anime-episode-card:has(.playing) .text-cinnamon-sub",
+        "read": "text"
+      },
+      "activeTitle": {
+        "selector": "main .playable-anime-episode-card:has(.playing) .q-card__section--vert > div:nth-child(2)",
+        "read": "text"
+      },
+      "activeLabel": {
+        "selector": "main .playable-anime-episode-card:has(.playing) .q-chip .ellipsis",
+        "read": "text"
+      },
+      "episodes": {
+        "selector": "script[type=\"application/ld+json\"]",
+        "read": "json",
+        "path": ["trailer"]
+      },
+      "playerLabel": {
+        "selector": "main video-js.video-js:has(video)",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "canonical": {
+        "selector": "meta[property=\"og:url\"]",
+        "read": "attribute",
+        "attribute": "content"
+      },
+      "artwork": {
+        "selector": "meta[property=\"og:image\"]",
+        "read": "attribute",
+        "attribute": "content"
+      }
+    }
+  }
+}

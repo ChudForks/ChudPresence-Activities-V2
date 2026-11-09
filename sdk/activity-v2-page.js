@@ -264,7 +264,8 @@ function hidden(element, document, nonRenderedMetadata = false) {
   if (attr(element, 'hidden') !== null || attr(element, 'inert') !== null || String(attr(element, 'aria-hidden')).trim().toLowerCase() === 'true') return true;
   try {
     const style = document.defaultView?.getComputedStyle?.(element);
-    return !nonRenderedMetadata && style?.display === 'none' || style?.visibility === 'hidden' || style?.visibility === 'collapse';
+    return !nonRenderedMetadata && style?.display === 'none' || style?.visibility === 'hidden' || style?.visibility === 'collapse' ||
+      style?.opacity === '0' || style?.contentVisibility === 'hidden';
   } catch { return true; }
 }
 

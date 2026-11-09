@@ -9,6 +9,7 @@ Build programmable Activities for ChudPresence with the sandboxed Activity API V
 | [Prime Video](activities/prime-video/README.md) | Shows movie or episode details and playback state. |
 | [Google](activities/google/README.md) | Shows browsing and search activity across Google pages. |
 | [Instagram](activities/instagram/README.md) | Shows browsing, Stories, profile, and selected Reels activity. |
+| [OceanVeil](activities/oceanveil/README.md) | Shows anime episodes, previews, playback progress, and public catalog browsing. |
 
 ## Create an Activity
 

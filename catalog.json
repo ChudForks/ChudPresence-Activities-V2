@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-17T23:04:22.980Z",
+  "generatedAt": "2026-11-09T16:46:45.109Z",
   "activities": [
     {
       "id": "google",
@@ -169,6 +169,123 @@
       "metadataSha256": "17848823fe4df065ba8468a9ab8f4475481b86ea0fa79d91bdfc465d85b06ac3",
       "icon": "activities/instagram/icon.png",
       "iconSha256": "319808354a4def201154a6586c8fb50d4da6e07a98748fbf6c04e50a4f033540"
+    },
+    {
+      "id": "oceanveil",
+      "name": "OceanVeil",
+      "description": "Show OceanVeil anime, episode titles, artwork, playback progress, and public catalog browsing.",
+      "version": "1.0.1",
+      "apiVersion": 2,
+      "minExtensionVersion": "2.0.5",
+      "author": {
+        "name": "ChudPresence"
+      },
+      "category": "video",
+      "defaultMediaKind": "episode",
+      "aliases": [
+        "Ocean Veil"
+      ],
+      "tags": [
+        "anime",
+        "streaming",
+        "video"
+      ],
+      "serviceUrl": "https://oceanveil.net/",
+      "matches": [
+        "https://oceanveil.net/*"
+      ],
+      "excludeMatches": [
+        "https://oceanveil.net/user/*",
+        "https://oceanveil.net/auth/*",
+        "https://oceanveil.net/login*",
+        "https://oceanveil.net/sign*",
+        "https://oceanveil.net/password*",
+        "https://oceanveil.net/plans*",
+        "https://oceanveil.net/payment*",
+        "https://oceanveil.net/checkout*",
+        "https://oceanveil.net/support*"
+      ],
+      "frames": "top",
+      "network": [],
+      "presence": {
+        "kind": "video",
+        "navigationGraceMs": 4000
+      },
+      "settingsUi": {
+        "statusLabels": {
+          "app": "OceanVeil",
+          "artist": "Series",
+          "track": "Episode"
+        }
+      },
+      "pageAccess": {
+        "url": true,
+        "media": true,
+        "queryParameters": [
+          "episode",
+          "q"
+        ],
+        "selectors": {
+          "brand": {
+            "selector": ".q-toolbar img[alt=\"logo\"]",
+            "read": "attribute",
+            "attribute": "src",
+            "all": true
+          },
+          "title": {
+            "selector": "main .anime-title-heading",
+            "read": "text"
+          },
+          "series": {
+            "selector": "main .anime-title-details-layout__section:has(> .anime-episode-heading) > p.text-cinnamon-grey-5",
+            "read": "text"
+          },
+          "episodeHeading": {
+            "selector": "main .anime-episode-heading",
+            "read": "text"
+          },
+          "activeNumber": {
+            "selector": "main .playable-anime-episode-card:has(.playing) .text-cinnamon-sub",
+            "read": "text"
+          },
+          "activeTitle": {
+            "selector": "main .playable-anime-episode-card:has(.playing) .q-card__section--vert > div:nth-child(2)",
+            "read": "text"
+          },
+          "activeLabel": {
+            "selector": "main .playable-anime-episode-card:has(.playing) .q-chip .ellipsis",
+            "read": "text"
+          },
+          "episodes": {
+            "selector": "script[type=\"application/ld+json\"]",
+            "read": "json",
+            "path": [
+              "trailer"
+            ]
+          },
+          "playerLabel": {
+            "selector": "main video-js.video-js:has(video)",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "canonical": {
+            "selector": "meta[property=\"og:url\"]",
+            "read": "attribute",
+            "attribute": "content"
+          },
+          "artwork": {
+            "selector": "meta[property=\"og:image\"]",
+            "read": "attribute",
+            "attribute": "content"
+          }
+        }
+      },
+      "entry": "activities/oceanveil/activity.js",
+      "metadata": "activities/oceanveil/metadata.json",
+      "sha256": "7467b63a9f328a946ad90206d546b5e2b132ab4e242f68a87e57963807f6c194",
+      "metadataSha256": "2515286df38e4d3185c0b614f95178d46b5fcba552bed6167b72d0da92dbd76b",
+      "icon": "activities/oceanveil/icon.png",
+      "iconSha256": "e8321fb86c34a22b50d046ed66437bd44459810d85f214efb193d9e6acc6aafb"
     },
     {
       "id": "prime-video",
