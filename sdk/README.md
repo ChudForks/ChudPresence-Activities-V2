@@ -1,8 +1,8 @@
 # Pinned Activity Lab SDK
 
-These four JavaScript files are exact LF-normalized copies of the active Activity
-Lab's runtime validators, settings validator, shared constants, and public page
-snapshot collector. `upstream.json` pins the source revision and every copied API
+These five JavaScript files are exact LF-normalized copies of the active Activity
+Lab's runtime validators, settings validator, site-access rules, shared constants,
+and public page snapshot collector. `upstream.json` pins the source revision and every copied API
 file's hash. The extension remains the authority for the API.
 
 Node tooling imports these files to enforce the same checks as installation.

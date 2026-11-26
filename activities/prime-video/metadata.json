@@ -1,10 +1,10 @@
 {
   "id": "prime-video",
   "name": "Prime Video",
-  "description": "Show Prime Video movies and episodes, matching artwork, playback state and progress.",
-  "version": "2.0.0",
+  "description": "Show Prime Video movies and episodes with matching artwork, playback state and progress, plus title pages and catalog browsing.",
+  "version": "2.1.0",
   "apiVersion": 2,
-  "minExtensionVersion": "2.0.0",
+  "minExtensionVersion": "2.2.0",
   "author": {
     "name": "ChudPresence"
   },
@@ -30,7 +30,11 @@
   "icon": "icon.png",
   "frames": "top",
   "network": [],
+  "presence": {
+    "logo": "https://raw.githubusercontent.com/ChudForks/ChudPresence-Activities-V2/main/activities/prime-video/icon.png"
+  },
   "settingsUi": {
+    "hiddenOptions": ["showButtons"],
     "statusLabels": {
       "app": "Prime Video",
       "artist": "Title",
@@ -189,5 +193,8 @@
         "attribute": "src"
       }
     }
-  }
+  },
+  "settings": [
+    { "id": "showBrowsing", "type": "boolean", "label": "Show while browsing Prime Video", "default": true }
+  ]
 }

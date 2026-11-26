@@ -29,7 +29,20 @@
     await ChudPresence.clear();
   }
 
+  // V2 has no settings event, and each read counts toward the sandbox's request
+  // budget, so the browsing switch is read at most every five seconds.
+  const browsingSetting = { on: true, readAt: -Infinity };
+  async function browsingOn() {
+    const now = Date.now();
+    if (now - browsingSetting.readAt >= 5000) {
+      browsingSetting.readAt = now;
+      try { browsingSetting.on = await ChudPresence.settings.get('showBrowsing') !== false; } catch { /* Keep the last value. */ }
+    }
+    return browsingSetting.on;
+  }
+
   async function browsing(key, details, url) {
+    if (!await browsingOn()) { await clear(); return; }
     if (pageSession?.key !== key) pageSession = { key, start: Date.now() };
     await ChudPresence.report({
       kind: 'generic',

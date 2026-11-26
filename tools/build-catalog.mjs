@@ -4,8 +4,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
-import { validateActivityMetadata, validateActivitySource, validateActivityIcon } from '../sdk/activity-validator.js';
+import {
+  ACTIVITY_BANNER_FILES, activityBannerType, validateActivityBanner, validateActivityMetadata, validateActivitySource, validateActivityIcon,
+} from '../sdk/activity-validator.js';
 import { MAX_ACTIVITY_METADATA_BYTES } from '../sdk/activity-contract.generated.js';
+import { rejectReservedActivitySettings } from '../sdk/activity-settings.js';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const repositoryText = value => value.replace(/\r\n/g, '\n');
@@ -15,7 +18,18 @@ export function validateMetadata(metadata, id, text = JSON.stringify(metadata)) 
   assert.equal(metadata?.apiVersion, 2, `${id}: only programmable Activity API V2 packages are supported.`);
   assert.equal(metadata.id, id, `${id}: metadata ID must match its directory.`);
   assert.ok(Buffer.byteLength(text) <= MAX_ACTIVITY_METADATA_BYTES, `${id}: metadata exceeds its byte limit.`);
-  return validateActivityMetadata(metadata);
+  // Older extensions reject metadata with these fields, so they must not be offered the package.
+  for (const [field, used] of [['settingsUi.hiddenOptions', metadata.settingsUi?.hiddenOptions !== undefined],
+    ['settingsUi.alternativeDisplay', metadata.settingsUi?.alternativeDisplay !== undefined],
+    ['presence.logo', metadata.presence?.logo !== undefined]]) {
+    if (!used) continue;
+    const [major, minor] = String(metadata.minExtensionVersion || '0.0.0').split('.').map(Number);
+    assert.ok(major > 2 || (major === 2 && minor >= 2), `${id}: ${field} requires minExtensionVersion 2.2.0 or newer.`);
+  }
+  const validated = validateActivityMetadata(metadata);
+  // Installing refuses a setting that repeats a presence option ChudPresence shows for every Activity.
+  rejectReservedActivitySettings(validated.settings);
+  return validated;
 }
 
 export async function readPackage(id, directory = path.join(root, 'activities', id)) {
@@ -32,12 +46,26 @@ export async function readPackage(id, directory = path.join(root, 'activities', 
     icon = await fs.readFile(path.join(directory, 'icon.png'));
     validateActivityIcon(`data:image/png;base64,${icon.toString('base64')}`);
   }
+  // The banner is the one banner.png, banner.jpg, or banner.webp beside the metadata. It is listed
+  // in the catalog and is not package metadata, so extensions released before banners still install the package.
+  const banners = [];
+  for (const file of ACTIVITY_BANNER_FILES) {
+    if (await fs.access(path.join(directory, file)).then(() => true, () => false)) banners.push(file);
+  }
+  assert.ok(banners.length <= 1, `${id}: keep one banner; found ${banners.join(' and ')}.`);
+  const [bannerFile] = banners;
+  let banner;
+  if (bannerFile) {
+    banner = await fs.readFile(path.join(directory, bannerFile));
+    validateActivityBanner(`data:${activityBannerType(bannerFile)};base64,${banner.toString('base64')}`);
+  }
   const { entry: _entry, icon: _icon, ...fields } = metadata;
   return {
     ...fields,
     entry: `activities/${id}/activity.js`, metadata: `activities/${id}/metadata.json`,
     sha256: digest(source), metadataSha256: digest(metadataText),
     ...(icon ? { icon: `activities/${id}/icon.png`, iconSha256: digest(icon) } : {}),
+    ...(banner ? { banner: `activities/${id}/${bannerFile}`, bannerSha256: digest(banner) } : {}),
   };
 }
 

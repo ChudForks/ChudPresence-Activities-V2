@@ -2,9 +2,9 @@
   "id": "instagram",
   "name": "Instagram",
   "description": "Show Instagram Home, Search, profiles, Stories, Messages, Settings and Saved, with an On Instagram fallback, plus selected Reel captions, creators and playback progress.",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "apiVersion": 2,
-  "minExtensionVersion": "2.0.5",
+  "minExtensionVersion": "2.2.0",
   "author": { "name": "ChudPresence" },
   "category": "video",
   "defaultMediaKind": "video",
@@ -15,7 +15,7 @@
   "icon": "icon.png",
   "frames": "top",
   "network": [],
-  "settingsUi": { "statusLabels": { "app": "Instagram", "artist": "Profile / creator", "track": "Activity / Reel" } },
+  "settingsUi": { "hiddenOptions": ["showArtwork"], "statusLabels": { "app": "Instagram", "artist": "Profile / creator", "track": "Activity / Reel" } },
   "pageAccess": {
     "url": true,
     "media": true,
@@ -43,5 +43,8 @@
         }
       }
     }
-  }
+  },
+  "settings": [
+    { "id": "showBrowsing", "type": "boolean", "label": "Show while browsing Instagram", "default": true }
+  ]
 }

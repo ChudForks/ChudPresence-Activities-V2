@@ -1,14 +1,362 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-09T16:46:45.109Z",
+  "generatedAt": "2026-11-19T18:24:39.602Z",
   "activities": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "description": "Show active ChatGPT workspace activity across chats, temporary chats, Projects, GPTs, Images, Library, Plugins, Skills, Scheduled tasks, Health, Finances, Maps, and shared chats without reading prompts or responses. An optional setting shows the current chat title.",
+      "version": "1.1.3",
+      "apiVersion": 2,
+      "minExtensionVersion": "2.2.0",
+      "author": {
+        "name": "ChudPresence"
+      },
+      "category": "utilities",
+      "defaultMediaKind": "generic",
+      "presence": {
+        "kind": "generic",
+        "navigationGraceMs": 4000
+      },
+      "aliases": [
+        "OpenAI ChatGPT",
+        "GPT"
+      ],
+      "tags": [
+        "ai",
+        "assistant",
+        "chat",
+        "openai",
+        "productivity"
+      ],
+      "serviceUrl": "https://chatgpt.com/",
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "excludeMatches": [
+        "https://chatgpt.com/auth/*",
+        "https://chatgpt.com/settings*",
+        "https://chatgpt.com/admin*",
+        "https://chatgpt.com/billing*",
+        "https://chatgpt.com/checkout*",
+        "https://chatgpt.com/payment*",
+        "https://chatgpt.com/pricing*",
+        "https://chatgpt.com/account*",
+        "https://chatgpt.com/invite*",
+        "https://chatgpt.com/shopping*",
+        "https://chatgpt.com/subscribe*",
+        "https://chatgpt.com/usage*"
+      ],
+      "frames": "top",
+      "network": [],
+      "settings": [
+        {
+          "id": "shareChatTitle",
+          "type": "boolean",
+          "label": "Show the chat title in your status",
+          "default": false
+        }
+      ],
+      "settingsUi": {
+        "hiddenOptions": [
+          "showPaused",
+          "showArtwork"
+        ],
+        "statusLabels": {
+          "app": "ChatGPT",
+          "artist": "Workspace",
+          "track": "Activity"
+        }
+      },
+      "pageAccess": {
+        "url": true,
+        "title": {
+          "setting": "shareChatTitle"
+        },
+        "queryParameters": [
+          "temporary-chat"
+        ],
+        "selectors": {
+          "appShell": {
+            "selector": "html.chatgpt-theme main > div.shrink-0:empty",
+            "read": "text"
+          },
+          "tempChatLabel": {
+            "selector": "main button[aria-label=\"Temporary chat\"], main button[aria-label=\"Turn off temporary chat\"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "modelLabel": {
+            "selector": "main > header button[aria-label=\"Select ChatGPT model\"], main > header button[data-testid=\"model-switcher-dropdown-button\"]",
+            "read": "text"
+          },
+          "sidebarNav": {
+            "selector": "aside nav[aria-label=\"Chat history\"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          }
+        }
+      },
+      "entry": "activities/chatgpt/activity.js",
+      "metadata": "activities/chatgpt/metadata.json",
+      "sha256": "a7bbd150ea3927f4ee30bee8fe31266d5fc7ee1e36629072607f97632c10940a",
+      "metadataSha256": "c6521cf19e26572261b56f5fc0d5af5752cf56f0d1d17a1d22f53e3b01d6528c",
+      "icon": "activities/chatgpt/icon.png",
+      "iconSha256": "c450a1e3c375bf5c6d1db10327b59a58f5bd6e4990ffdbf6f292e3d161c668de"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "description": "Show active Claude workspace activity across chats, incognito chats, Projects, Artifacts, Scheduled tasks, Customize, Claude Code, Cowork, and Design without reading prompts or responses. An optional setting shows the current chat title.",
+      "version": "1.1.3",
+      "apiVersion": 2,
+      "minExtensionVersion": "2.2.0",
+      "author": {
+        "name": "ChudPresence"
+      },
+      "category": "utilities",
+      "defaultMediaKind": "generic",
+      "presence": {
+        "kind": "generic",
+        "navigationGraceMs": 4000
+      },
+      "aliases": [
+        "Anthropic Claude",
+        "Claude AI",
+        "Claude Code"
+      ],
+      "tags": [
+        "ai",
+        "assistant",
+        "chat",
+        "anthropic",
+        "coding",
+        "productivity"
+      ],
+      "serviceUrl": "https://claude.ai/",
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "excludeMatches": [
+        "https://claude.ai/login*",
+        "https://claude.ai/logout*",
+        "https://claude.ai/sso-callback*",
+        "https://claude.ai/oauth/*",
+        "https://claude.ai/magic-link*",
+        "https://claude.ai/setup-2fa*",
+        "https://claude.ai/device-code-verify*",
+        "https://claude.ai/settings*",
+        "https://claude.ai/admin-settings*",
+        "https://claude.ai/billing*",
+        "https://claude.ai/pricing*",
+        "https://claude.ai/upgrade*",
+        "https://claude.ai/downgrade*",
+        "https://claude.ai/create*",
+        "https://claude.ai/onboarding*",
+        "https://claude.ai/join*",
+        "https://claude.ai/invites*",
+        "https://claude.ai/referral*",
+        "https://claude.ai/export/*",
+        "https://claude.ai/connect*",
+        "https://claude.ai/org/*",
+        "https://claude.ai/analytics*",
+        "https://claude.ai/account-advisor*",
+        "https://claude.ai/age-verification*",
+        "https://claude.ai/labs-verification*",
+        "https://claude.ai/enterprise*",
+        "https://claude.ai/restricted*",
+        "https://claude.ai/unauthorized*",
+        "https://claude.ai/downloads*",
+        "https://claude.ai/download*"
+      ],
+      "frames": "top",
+      "network": [],
+      "settings": [
+        {
+          "id": "shareChatTitle",
+          "type": "boolean",
+          "label": "Show the chat title in your status",
+          "default": false
+        }
+      ],
+      "settingsUi": {
+        "hiddenOptions": [
+          "showPaused",
+          "showArtwork"
+        ],
+        "statusLabels": {
+          "app": "Claude",
+          "artist": "Workspace",
+          "track": "Activity"
+        }
+      },
+      "pageAccess": {
+        "url": true,
+        "title": {
+          "setting": "shareChatTitle"
+        },
+        "queryParameters": [
+          "incognito"
+        ],
+        "selectors": {
+          "ogSiteName": {
+            "selector": "meta[property=\"og:site_name\"]",
+            "read": "attribute",
+            "attribute": "content"
+          },
+          "appShell": {
+            "selector": "html.cds-root body.chat-ui-core main div:empty",
+            "read": "text"
+          },
+          "sidebarShell": {
+            "selector": "html.cds-root body.chat-ui-core aside.dframe-sidebar[aria-label=\"Sidebar\"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "incognitoLabel": {
+            "selector": "html.cds-root body.chat-ui-core button[aria-label=\"Use incognito\"], html.cds-root body.chat-ui-core button[aria-label=\"Exit incognito\"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "modelLabel": {
+            "selector": "html.cds-root body.chat-ui-core main button[data-testid=\"model-selector-dropdown\"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "codeModelLabel": {
+            "selector": "html.cds-root body.chat-ui-core main button[data-testid=\"environment-row-model\"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "designShell": {
+            "selector": "#root a",
+            "read": "attribute",
+            "attribute": "href"
+          }
+        }
+      },
+      "entry": "activities/claude/activity.js",
+      "metadata": "activities/claude/metadata.json",
+      "sha256": "7af40532c9421f9cff55f6bf61b6cf26488eeb66a65c8d3c3f085c578201a286",
+      "metadataSha256": "234818e97a37091a750e3a4d3141be26ce754e494af7830fa4dde956e9ceb613",
+      "icon": "activities/claude/icon.png",
+      "iconSha256": "7cc4dedd98fdb563e214fbf59994fdd03bb3e1c918a5f5035453253186489b89"
+    },
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "description": "Show active Google Gemini workspace activity across chats, Gems, Notebooks, image and video creation, Library, Scheduled actions, Daily brief, and Customize pages without reading prompts or responses. An optional setting shows the current chat title.",
+      "version": "1.1.3",
+      "apiVersion": 2,
+      "minExtensionVersion": "2.2.0",
+      "author": {
+        "name": "ChudPresence"
+      },
+      "category": "utilities",
+      "defaultMediaKind": "generic",
+      "presence": {
+        "kind": "generic",
+        "navigationGraceMs": 4000
+      },
+      "aliases": [
+        "Gemini",
+        "Google AI",
+        "Bard"
+      ],
+      "tags": [
+        "ai",
+        "assistant",
+        "chat",
+        "google",
+        "productivity"
+      ],
+      "serviceUrl": "https://gemini.google.com/",
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "excludeMatches": [
+        "https://gemini.google.com/shopping*",
+        "https://gemini.google.com/u/*/shopping*",
+        "https://gemini.google.com/personalization-settings*",
+        "https://gemini.google.com/u/*/personalization-settings*",
+        "https://gemini.google.com/import*",
+        "https://gemini.google.com/u/*/import*",
+        "https://gemini.google.com/sharing*",
+        "https://gemini.google.com/u/*/sharing*",
+        "https://gemini.google.com/usage*",
+        "https://gemini.google.com/u/*/usage*"
+      ],
+      "frames": "top",
+      "network": [],
+      "settings": [
+        {
+          "id": "shareChatTitle",
+          "type": "boolean",
+          "label": "Show the chat title in your status",
+          "default": false
+        }
+      ],
+      "settingsUi": {
+        "hiddenOptions": [
+          "showPaused",
+          "showArtwork"
+        ],
+        "statusLabels": {
+          "app": "Google Gemini",
+          "artist": "Workspace",
+          "track": "Activity"
+        }
+      },
+      "pageAccess": {
+        "url": true,
+        "title": {
+          "setting": "shareChatTitle"
+        },
+        "selectors": {
+          "ogSiteName": {
+            "selector": "meta[property=\"og:site_name\"]",
+            "read": "attribute",
+            "attribute": "content"
+          },
+          "ogUrl": {
+            "selector": "meta[property=\"og:url\"]",
+            "read": "attribute",
+            "attribute": "content"
+          },
+          "modeLabel": {
+            "selector": "bard-mode-switcher button",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "selectedTool": {
+            "selector": "toolbox-drawer .selected-item-gem-button .gds-body-m",
+            "read": "text"
+          },
+          "composerMode": {
+            "selector": "gem-segmented-button.gem-segmented-button-selected",
+            "read": "text"
+          },
+          "tempChatLabel": {
+            "selector": "temp-chat-button button",
+            "read": "attribute",
+            "attribute": "aria-label"
+          }
+        }
+      },
+      "entry": "activities/gemini/activity.js",
+      "metadata": "activities/gemini/metadata.json",
+      "sha256": "f70a0665f02eab46529362f9465b2595f252bf4a20074d32fb4bffacfd8af30d",
+      "metadataSha256": "056a35ad34223cc4f6d979fd1a3f43137fe1814eb020ba9d9479b997e126d5ea",
+      "icon": "activities/gemini/icon.png",
+      "iconSha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1"
+    },
     {
       "id": "google",
       "name": "Google",
       "description": "Show the Google homepage, Search, Images and AI Mode with the submitted query, visible search statistics and elapsed time.",
-      "version": "2.0.2",
+      "version": "2.0.5",
       "apiVersion": 2,
-      "minExtensionVersion": "2.0.5",
+      "minExtensionVersion": "2.2.0",
       "author": {
         "name": "ChudPresence"
       },
@@ -36,6 +384,11 @@
       "frames": "top",
       "network": [],
       "settingsUi": {
+        "hiddenOptions": [
+          "showPaused",
+          "showArtwork",
+          "showButtons"
+        ],
         "statusLabels": {
           "app": "Google mode",
           "artist": "Result summary",
@@ -62,18 +415,149 @@
       },
       "entry": "activities/google/activity.js",
       "metadata": "activities/google/metadata.json",
-      "sha256": "6a82390f54f40c8d6c1c69d6a134a3fc3bf1f2a45dda375d40db64c769c13857",
-      "metadataSha256": "b96bee244c348652f93a35f1622b7ed176836146a7845437a62c6ecdce9a260d",
+      "sha256": "97f44c99b6d3e912095b765d2c4ded77460eba11c7d30124700bdd1ec74492fc",
+      "metadataSha256": "e953521a41174d4036ccf48db68e0dbdb0b5fecc837e8c29caec0f0825bbc44b",
       "icon": "activities/google/icon.png",
       "iconSha256": "6fae509b81bc94fef1b4ac2cdae8f1889df2da9f736f050cd32e337517494084"
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "description": "Show active Grok workspace activity across chats, private chats, Projects, Imagine, Library, Files, Grok Bot, Skills, Connectors, Automations, and Build without reading prompts or responses. An optional setting shows the current chat title.",
+      "version": "1.1.3",
+      "apiVersion": 2,
+      "minExtensionVersion": "2.2.0",
+      "author": {
+        "name": "ChudPresence"
+      },
+      "category": "utilities",
+      "defaultMediaKind": "generic",
+      "presence": {
+        "kind": "generic",
+        "navigationGraceMs": 4000
+      },
+      "aliases": [
+        "xAI Grok",
+        "Grok AI",
+        "Grok Imagine"
+      ],
+      "tags": [
+        "ai",
+        "assistant",
+        "chat",
+        "xai",
+        "imagine",
+        "productivity"
+      ],
+      "serviceUrl": "https://grok.com/",
+      "matches": [
+        "https://grok.com/*"
+      ],
+      "excludeMatches": [
+        "https://grok.com/auth*",
+        "https://grok.com/sign-in*",
+        "https://grok.com/sign-up*",
+        "https://grok.com/sign-out*",
+        "https://grok.com/logged-out*",
+        "https://grok.com/check-login*",
+        "https://grok.com/mfa/*",
+        "https://grok.com/tos-gate*",
+        "https://grok.com/unconfirmed-email*",
+        "https://grok.com/account*",
+        "https://grok.com/billing*",
+        "https://grok.com/plans*",
+        "https://grok.com/subscription*",
+        "https://grok.com/supergrok*",
+        "https://grok.com/settings*",
+        "https://grok.com/workspace-settings*",
+        "https://grok.com/team-management*",
+        "https://grok.com/members*",
+        "https://grok.com/usage*",
+        "https://grok.com/finance*",
+        "https://grok.com/deleted-conversations*",
+        "https://grok.com/accept-invitation*",
+        "https://grok.com/refer*",
+        "https://grok.com/report-issue*",
+        "https://grok.com/connect-oauth*",
+        "https://grok.com/connectors-oauth*",
+        "https://grok.com/connectors-admin-consent-relay*",
+        "https://grok.com/user-feature-controls*",
+        "https://grok.com/organization-blocked*",
+        "https://grok.com/bot/download*",
+        "https://grok.com/imagine/download*",
+        "https://grok.com/dev/*"
+      ],
+      "frames": "top",
+      "network": [],
+      "settings": [
+        {
+          "id": "shareChatTitle",
+          "type": "boolean",
+          "label": "Show the chat title in your status",
+          "default": false
+        }
+      ],
+      "settingsUi": {
+        "hiddenOptions": [
+          "showPaused",
+          "showArtwork"
+        ],
+        "statusLabels": {
+          "app": "Grok",
+          "artist": "Workspace",
+          "track": "Activity"
+        }
+      },
+      "pageAccess": {
+        "url": true,
+        "title": {
+          "setting": "shareChatTitle"
+        },
+        "selectors": {
+          "ogSiteName": {
+            "selector": "meta[property=\"og:site_name\"]",
+            "read": "attribute",
+            "attribute": "content"
+          },
+          "appShell": {
+            "selector": "#grok-app-root #grok-content-area[role=\"main\"] div:empty",
+            "read": "text"
+          },
+          "sidebarShell": {
+            "selector": "#grok-app-root aside#app-sidebar[aria-label=\"App navigation\"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "skipLink": {
+            "selector": "body:has(#grok-app-root #grok-content-area[role=\"main\"]) > a",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "privateLabel": {
+            "selector": "#grok-app-root #grok-content-area button[aria-label=\"Switch to Private Chat\"], #grok-app-root #grok-content-area button[aria-label=\"Exit Private Chat\"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "activeTab": {
+            "selector": "#grok-app-root #grok-content-area [role=\"tablist\"] button[role=\"tab\"][aria-selected=\"true\"]",
+            "read": "text"
+          }
+        }
+      },
+      "entry": "activities/grok/activity.js",
+      "metadata": "activities/grok/metadata.json",
+      "sha256": "0f7ef8d15ec6a03a8e608a286fd6eba25ef8a3cc28ba56dea3733da0fa33a560",
+      "metadataSha256": "d78e14742bc10acdd491bf1e8c35181ef86daf469ef8a7e53b78e242c2d6f152",
+      "icon": "activities/grok/icon.png",
+      "iconSha256": "0e6652d4a3a88dae927e93a644e9f97a9d0efbdf2437e876c22e876f8f4322d5"
     },
     {
       "id": "instagram",
       "name": "Instagram",
       "description": "Show Instagram Home, Search, profiles, Stories, Messages, Settings and Saved, with an On Instagram fallback, plus selected Reel captions, creators and playback progress.",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "apiVersion": 2,
-      "minExtensionVersion": "2.0.5",
+      "minExtensionVersion": "2.2.0",
       "author": {
         "name": "ChudPresence"
       },
@@ -99,6 +583,9 @@
       "frames": "top",
       "network": [],
       "settingsUi": {
+        "hiddenOptions": [
+          "showArtwork"
+        ],
         "statusLabels": {
           "app": "Instagram",
           "artist": "Profile / creator",
@@ -163,20 +650,204 @@
           }
         }
       },
+      "settings": [
+        {
+          "id": "showBrowsing",
+          "type": "boolean",
+          "label": "Show while browsing Instagram",
+          "default": true
+        }
+      ],
       "entry": "activities/instagram/activity.js",
       "metadata": "activities/instagram/metadata.json",
-      "sha256": "6f881f4b6b874009fe35d546e6b0c22fa44050493377f0da742f52de815ac6ff",
-      "metadataSha256": "17848823fe4df065ba8468a9ab8f4475481b86ea0fa79d91bdfc465d85b06ac3",
+      "sha256": "611d3bd276ec8a9de4d7f555e3b620328628b16d9249054f9b187ddb224c626a",
+      "metadataSha256": "40f2139490faf5b03017db271575085b159ae574486fd649e3d309cc2070cc14",
       "icon": "activities/instagram/icon.png",
       "iconSha256": "319808354a4def201154a6586c8fb50d4da6e07a98748fbf6c04e50a4f033540"
+    },
+    {
+      "id": "miruro",
+      "name": "Miruro",
+      "description": "Show Miruro anime episodes and movies with artwork and playback progress, plus title pages, history, profile, and public catalog browsing.",
+      "version": "1.1.0",
+      "apiVersion": 2,
+      "minExtensionVersion": "2.2.0",
+      "author": {
+        "name": "ChudPresence"
+      },
+      "category": "video",
+      "defaultMediaKind": "episode",
+      "aliases": [
+        "Miruro TV",
+        "miruro.cx",
+        "miruro.tv",
+        "miruro.to"
+      ],
+      "tags": [
+        "anime",
+        "streaming",
+        "video"
+      ],
+      "serviceUrl": "https://www.miruro.cx/",
+      "matches": [
+        "https://miruro.cx/*",
+        "https://www.miruro.cx/*",
+        "https://miruro.tv/*",
+        "https://www.miruro.tv/*",
+        "https://miruro.to/*",
+        "https://www.miruro.to/*",
+        "https://strm.cx/*"
+      ],
+      "excludeMatches": [
+        "https://*.miruro.cx/callback*",
+        "https://*.miruro.cx/settings*",
+        "https://*.miruro.tv/callback*",
+        "https://*.miruro.tv/settings*",
+        "https://*.miruro.to/callback*",
+        "https://*.miruro.to/settings*"
+      ],
+      "frames": "all",
+      "network": [
+        "https://graphql.anilist.co/*"
+      ],
+      "presence": {
+        "kind": "video",
+        "navigationGraceMs": 4000,
+        "logo": "https://avatars.githubusercontent.com/u/157298438?s=512&v=4"
+      },
+      "settingsUi": {
+        "statusLabels": {
+          "app": "Miruro",
+          "artist": "Series",
+          "track": "Episode"
+        }
+      },
+      "pageAccess": {
+        "url": true,
+        "media": true,
+        "queryParameters": [
+          "ep",
+          "embed",
+          "q",
+          "query"
+        ],
+        "selectors": {
+          "ogSiteName": {
+            "selector": "meta[property=\"og:site_name\"]",
+            "read": "attribute",
+            "attribute": "content"
+          },
+          "ogTitle": {
+            "selector": "meta[property=\"og:title\"]",
+            "read": "attribute",
+            "attribute": "content"
+          },
+          "ogImage": {
+            "selector": "meta[property=\"og:image\"]",
+            "read": "attribute",
+            "attribute": "content",
+            "all": true
+          },
+          "strmTitle": {
+            "selector": "#app media-player",
+            "read": "attribute",
+            "attribute": "title"
+          },
+          "strmIdlePlay": {
+            "selector": "#app .strmcx-idle-play",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "cxSeriesTitle": {
+            "selector": "main h1 a",
+            "read": "text"
+          },
+          "cxSeriesHref": {
+            "selector": "main h1 a",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "cxEpisodeNumber": {
+            "selector": "main [class*=\"_titleRow_\"] [class*=\"_episodeNumber_\"]",
+            "read": "text"
+          },
+          "cxEpisodeTitle": {
+            "selector": "main [class*=\"_titleRow_\"] [class*=\"_titleContainer_\"] > span:last-child",
+            "read": "text"
+          },
+          "cxWatchCover": {
+            "selector": "main img[class*=\"_coverImg_\"]",
+            "read": "attribute",
+            "attribute": "src"
+          },
+          "cxDetailsStats": {
+            "selector": "main [class*=\"_detailsCard_\"] [class*=\"_statRow_\"]",
+            "read": "text",
+            "all": true
+          },
+          "cxAudio": {
+            "selector": "main button[aria-label=\"Language\"]",
+            "read": "text"
+          },
+          "cxInfoTitle": {
+            "selector": "main h1 [class*=\"_titleText_\"]",
+            "read": "text"
+          },
+          "cxInfoCover": {
+            "selector": "main img[alt=\"Cover\"]",
+            "read": "attribute",
+            "attribute": "src"
+          },
+          "tvEpisodeLabel": {
+            "selector": "div:has(> h1) > p > span:first-child",
+            "read": "text"
+          },
+          "tvEpisodeTitle": {
+            "selector": "h1",
+            "read": "text"
+          },
+          "tvSeriesTitle": {
+            "selector": "a.watch-anime-title",
+            "read": "text"
+          },
+          "tvSeriesHref": {
+            "selector": "a.watch-anime-title",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "tvWatchCover": {
+            "selector": "a[aria-label^=\"About \"] img",
+            "read": "attribute",
+            "attribute": "src"
+          },
+          "tvAudio": {
+            "selector": "button[aria-label=\"Audio\"]",
+            "read": "text"
+          }
+        }
+      },
+      "settings": [
+        {
+          "id": "showBrowsing",
+          "type": "boolean",
+          "label": "Show while browsing Miruro",
+          "default": true
+        }
+      ],
+      "entry": "activities/miruro/activity.js",
+      "metadata": "activities/miruro/metadata.json",
+      "sha256": "116bb5740c10b8148c519e3be200d4730c1230c86b1ded379e0abd2fb031568e",
+      "metadataSha256": "60c1ced7d5ae555919a2b18444845e5de731859fa9eed7258f10f0c0fce45e5e",
+      "icon": "activities/miruro/icon.png",
+      "iconSha256": "467e0b899d90ff7ee2b409464ca16b3a7634dccafc1276375323d80d7d5dbc3d"
     },
     {
       "id": "oceanveil",
       "name": "OceanVeil",
       "description": "Show OceanVeil anime, episode titles, artwork, playback progress, and public catalog browsing.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "apiVersion": 2,
-      "minExtensionVersion": "2.0.5",
+      "minExtensionVersion": "2.2.0",
       "author": {
         "name": "ChudPresence"
       },
@@ -209,7 +880,8 @@
       "network": [],
       "presence": {
         "kind": "video",
-        "navigationGraceMs": 4000
+        "navigationGraceMs": 4000,
+        "logo": "https://image.oceanveil.net/public/logo/apple-touch-icon180.png"
       },
       "settingsUi": {
         "statusLabels": {
@@ -280,20 +952,28 @@
           }
         }
       },
+      "settings": [
+        {
+          "id": "showBrowsing",
+          "type": "boolean",
+          "label": "Show while browsing OceanVeil",
+          "default": true
+        }
+      ],
       "entry": "activities/oceanveil/activity.js",
       "metadata": "activities/oceanveil/metadata.json",
-      "sha256": "7467b63a9f328a946ad90206d546b5e2b132ab4e242f68a87e57963807f6c194",
-      "metadataSha256": "2515286df38e4d3185c0b614f95178d46b5fcba552bed6167b72d0da92dbd76b",
+      "sha256": "21021c489d9e739e206b35e7d1a4f6dc63a4e20d81461380d1b2e7ffbab79f32",
+      "metadataSha256": "5dab3efc4670b7d79b6d3e04c3d8852ec7ee70334378a45ce1117b6d92d6efbf",
       "icon": "activities/oceanveil/icon.png",
       "iconSha256": "e8321fb86c34a22b50d046ed66437bd44459810d85f214efb193d9e6acc6aafb"
     },
     {
       "id": "prime-video",
       "name": "Prime Video",
-      "description": "Show Prime Video movies and episodes, matching artwork, playback state and progress.",
-      "version": "2.0.0",
+      "description": "Show Prime Video movies and episodes with matching artwork, playback state and progress, plus title pages and catalog browsing.",
+      "version": "2.1.0",
       "apiVersion": 2,
-      "minExtensionVersion": "2.0.0",
+      "minExtensionVersion": "2.2.0",
       "author": {
         "name": "ChudPresence"
       },
@@ -317,7 +997,13 @@
       ],
       "frames": "top",
       "network": [],
+      "presence": {
+        "logo": "https://raw.githubusercontent.com/ChudForks/ChudPresence-Activities-V2/main/activities/prime-video/icon.png"
+      },
       "settingsUi": {
+        "hiddenOptions": [
+          "showButtons"
+        ],
         "statusLabels": {
           "app": "Prime Video",
           "artist": "Title",
@@ -477,12 +1163,246 @@
           }
         }
       },
+      "settings": [
+        {
+          "id": "showBrowsing",
+          "type": "boolean",
+          "label": "Show while browsing Prime Video",
+          "default": true
+        }
+      ],
       "entry": "activities/prime-video/activity.js",
       "metadata": "activities/prime-video/metadata.json",
-      "sha256": "31c936fb04cfb79d2622eae693d51317ef2e04746a8938b33ee0a8702ef37740",
-      "metadataSha256": "8cb091c083368bf6f8d9497ddd586a482b5f56415fe658fdc6145a73456dcb5a",
+      "sha256": "1b8aaa80558219935d98900d84bb31709fd2b761ced89cfa1bc280fe850d7025",
+      "metadataSha256": "10ce8c4d5caa447865a7f578573830ad762e335d9dadf2e91044c7f134a07e01",
       "icon": "activities/prime-video/icon.png",
       "iconSha256": "30589a0718c85714ff3505385b3c559db0d07c142e606a2cccb29626c1ede8e4"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "description": "Show TikTok video, photo post, and LIVE stream playback with creator, caption, and progress, plus For You, Following, Friends, Explore, Short dramas, profiles, search, tags, sounds, Messages, and TikTok Studio browsing.",
+      "version": "1.1.0",
+      "apiVersion": 2,
+      "minExtensionVersion": "2.2.0",
+      "author": {
+        "name": "ChudPresence"
+      },
+      "category": "video",
+      "defaultMediaKind": "video",
+      "presence": {
+        "navigationGraceMs": 4000
+      },
+      "aliases": [
+        "TikTok Web",
+        "TikTok LIVE"
+      ],
+      "tags": [
+        "video",
+        "short-form",
+        "social",
+        "live",
+        "streaming",
+        "browsing"
+      ],
+      "serviceUrl": "https://www.tiktok.com/",
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://tiktok.com/*"
+      ],
+      "excludeMatches": [
+        "https://www.tiktok.com/login*",
+        "https://www.tiktok.com/signup*",
+        "https://www.tiktok.com/logout*",
+        "https://www.tiktok.com/auth*",
+        "https://www.tiktok.com/oauth*",
+        "https://www.tiktok.com/passport*",
+        "https://www.tiktok.com/account*",
+        "https://www.tiktok.com/setting*",
+        "https://www.tiktok.com/coin*",
+        "https://www.tiktok.com/wallet*",
+        "https://www.tiktok.com/checkout*",
+        "https://www.tiktok.com/payment*",
+        "https://www.tiktok.com/billing*",
+        "https://www.tiktok.com/verify*",
+        "https://www.tiktok.com/2sv*",
+        "https://www.tiktok.com/404*",
+        "https://www.tiktok.com/download*",
+        "https://tiktok.com/login*",
+        "https://tiktok.com/signup*",
+        "https://tiktok.com/auth*",
+        "https://tiktok.com/setting*",
+        "https://tiktok.com/404*"
+      ],
+      "frames": "top",
+      "network": [],
+      "settingsUi": {
+        "hiddenOptions": [
+          "showArtwork"
+        ],
+        "statusLabels": {
+          "app": "TikTok",
+          "artist": "Creator / section",
+          "track": "Video / activity"
+        }
+      },
+      "pageAccess": {
+        "url": true,
+        "media": true,
+        "queryParameters": [
+          "q"
+        ],
+        "selectors": {
+          "navLogo": {
+            "selector": "a[aria-label=\"Go to TikTok For You feed\"]",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "appLink": {
+            "selector": "#app a, #root a",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "exploreCategory": {
+            "selector": "#main-content-explore_page [class*=\"tux-chip--selected\"] button",
+            "read": "text"
+          },
+          "shareTitle": {
+            "selector": "[id^=\"main-content-\"] h1[class*=\"H1ShareTitle\"]",
+            "read": "text"
+          },
+          "shareSubtitle": {
+            "selector": "[id^=\"main-content-\"] h2[class*=\"H2ShareSubTitle\"]:not([class*=\"Thin\"])",
+            "read": "text"
+          },
+          "dramaTitle": {
+            "selector": "[class*=\"DivShortDramaPageContainer\"] h1",
+            "read": "text"
+          },
+          "liveHostName": {
+            "selector": "#tiktok-live-main-container-id .live-room-container [role=\"link\"] p",
+            "read": "text"
+          },
+          "liveHostHref": {
+            "selector": "#tiktok-live-main-container-id .live-room-container [role=\"link\"] a",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "modalUser": {
+            "selector": "[class*=\"DivDescriptionContentWrapper\"] [class*=\"SpanUniqueId\"]",
+            "read": "text"
+          },
+          "modalUserHref": {
+            "selector": "[class*=\"DivDescriptionContentWrapper\"] a:has([class*=\"SpanUniqueId\"])",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "modalCaption": {
+            "selector": "[class*=\"DivDescriptionContentWrapper\"] [class*=\"DivDescriptionContentContainer\"]",
+            "read": "text"
+          },
+          "modalMusic": {
+            "selector": "[class*=\"DivDescriptionContentWrapper\"] h4 a",
+            "read": "text"
+          },
+          "card0CreatorText": {
+            "selector": "#column-list-container > article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+            "read": "text"
+          },
+          "card0CreatorHref": {
+            "selector": "#column-list-container > article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "card0Caption": {
+            "selector": "#column-list-container > article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio)) [class*=\"DivDescriptionContentContainer\"]",
+            "read": "text"
+          },
+          "card0PlayLabel": {
+            "selector": "#column-list-container > article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio)) :is(button[aria-label=\"Pause\"], button[aria-label=\"Play\"])",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "card0Music": {
+            "selector": "#column-list-container > article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio)) a[aria-label^=\"Watch more videos with music \"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "card1CreatorText": {
+            "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+            "read": "text"
+          },
+          "card1CreatorHref": {
+            "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "card1Caption": {
+            "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) [class*=\"DivDescriptionContentContainer\"]",
+            "read": "text"
+          },
+          "card1PlayLabel": {
+            "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is(button[aria-label=\"Pause\"], button[aria-label=\"Play\"])",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "card1Music": {
+            "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) a[aria-label^=\"Watch more videos with music \"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "card2CreatorText": {
+            "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+            "read": "text"
+          },
+          "card2CreatorHref": {
+            "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "card2Caption": {
+            "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) [class*=\"DivDescriptionContentContainer\"]",
+            "read": "text"
+          },
+          "card2PlayLabel": {
+            "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is(button[aria-label=\"Pause\"], button[aria-label=\"Play\"])",
+            "read": "attribute",
+            "attribute": "aria-label"
+          },
+          "card2Music": {
+            "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) a[aria-label^=\"Watch more videos with music \"]",
+            "read": "attribute",
+            "attribute": "aria-label"
+          }
+        },
+        "mediaScopes": {
+          "liveRoom": {
+            "container": ".live-room-container",
+            "ancestors": 16,
+            "selectors": {
+              "hostHref": {
+                "selector": "[role=\"link\"] a",
+                "read": "attribute",
+                "attribute": "href"
+              }
+            }
+          }
+        }
+      },
+      "settings": [
+        {
+          "id": "showBrowsing",
+          "type": "boolean",
+          "label": "Show while browsing TikTok",
+          "default": true
+        }
+      ],
+      "entry": "activities/tiktok/activity.js",
+      "metadata": "activities/tiktok/metadata.json",
+      "sha256": "a95d7bcb72ae7565dbe48769b5da2afa00fc8623858f8e1da17093cdc66140dc",
+      "metadataSha256": "34dca405e2d1b1c93f8d518435b75b2335b8fa3cf18301432ee185f6c3e242dc",
+      "icon": "activities/tiktok/icon.png",
+      "iconSha256": "d19fdd56b6188d88e2d8e6151f6f622df63a15b9fa79d3b624e67095b7dd75d2"
     }
   ]
 }

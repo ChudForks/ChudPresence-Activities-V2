@@ -10,7 +10,7 @@ const paths = {
   'schemas/activity-report.schema.json': 'schemas/activity-v2-report.schema.json',
   ...Object.fromEntries(['activity-api-v2.json', 'activity-v2.schema.json', 'activity-api-v2.d.ts']
     .map(name => [`schemas/${name}`, `schemas/${name}`])),
-  ...Object.fromEntries(['activity-validator.js', 'activity-settings.js', 'activity-contract.generated.js', 'activity-v2-page.js']
+  ...Object.fromEntries(['activity-validator.js', 'activity-settings.js', 'activity-sites.js', 'activity-contract.generated.js', 'activity-v2-page.js']
     .map(name => [`sdk/${name}`, `extension/core/${name}`])),
 };
 const files = {};

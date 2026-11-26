@@ -10,6 +10,12 @@ Build programmable Activities for ChudPresence with the sandboxed Activity API V
 | [Google](activities/google/README.md) | Shows browsing and search activity across Google pages. |
 | [Instagram](activities/instagram/README.md) | Shows browsing, Stories, profile, and selected Reels activity. |
 | [OceanVeil](activities/oceanveil/README.md) | Shows anime episodes, previews, playback progress, and public catalog browsing. |
+| [Miruro](activities/miruro/README.md) | Shows anime episodes and movies with artwork and playback progress, title pages, and catalog browsing. |
+| [Google Gemini](activities/gemini/README.md) | Shows active Google Gemini chats, Gems, Notebooks, creation tools, and workspace pages without reading prompts or responses. An optional setting shows the current chat title. |
+| [ChatGPT](activities/chatgpt/README.md) | Shows active ChatGPT chats, Projects, GPTs, creation tools, and workspace pages without reading prompts or responses. An optional setting shows the current chat title. |
+| [Claude](activities/claude/README.md) | Shows active Claude chats, incognito chats, Projects, Artifacts, Scheduled tasks, Customize, Claude Code, Cowork, and Design without reading prompts or responses. An optional setting shows the current chat title. |
+| [Grok](activities/grok/README.md) | Shows active Grok chats, private chats, Projects, Imagine, Library, Files, Grok Bot, Skills, Connectors, Automations, and Build without reading prompts or responses. An optional setting shows the current chat title. |
+| [TikTok](activities/tiktok/README.md) | Shows TikTok video, photo post, and LIVE stream playback with creator, caption, and progress, plus For You, Following, Friends, Explore, Short dramas, profiles, search, tags, sounds, Messages, and TikTok Studio browsing. |
 
 ## Create an Activity
 

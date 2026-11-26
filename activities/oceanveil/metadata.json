@@ -2,9 +2,9 @@
   "id": "oceanveil",
   "name": "OceanVeil",
   "description": "Show OceanVeil anime, episode titles, artwork, playback progress, and public catalog browsing.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "apiVersion": 2,
-  "minExtensionVersion": "2.0.5",
+  "minExtensionVersion": "2.2.0",
   "author": { "name": "ChudPresence" },
   "category": "video",
   "defaultMediaKind": "episode",
@@ -27,7 +27,7 @@
   "icon": "icon.png",
   "frames": "top",
   "network": [],
-  "presence": { "kind": "video", "navigationGraceMs": 4000 },
+  "presence": { "kind": "video", "navigationGraceMs": 4000, "logo": "https://image.oceanveil.net/public/logo/apple-touch-icon180.png" },
   "settingsUi": {
     "statusLabels": { "app": "OceanVeil", "artist": "Series", "track": "Episode" }
   },
@@ -81,5 +81,8 @@
         "attribute": "content"
       }
     }
-  }
+  },
+  "settings": [
+    { "id": "showBrowsing", "type": "boolean", "label": "Show while browsing OceanVeil", "default": true }
+  ]
 }

@@ -46,6 +46,7 @@
     if (session?.key !== key) session = { key, startedAt: now };
     const homepage = current.id === 'homepage';
     const summary = ready && current.id === 'search' ? text(ChudPresence.page.read('resultStats')) : '';
+    const state = summary.includes('[redacted]') ? '' : summary.slice(0, 256);
     await ChudPresence.report({
       kind: 'generic',
       focusPolicy: 'foreground',
@@ -53,8 +54,10 @@
       display: {
         name: current.name,
         details: homepage ? 'Homepage' : `Searching for : ${current.query}`.slice(0, 256),
-        state: summary.includes('[redacted]') ? '' : summary.slice(0, 256),
+        state,
         statusDisplay: 'name',
+        // With no result summary, the Result summary choice shows the mode instead of nothing.
+        ...(state ? {} : { statusFields: { artist: 'name' } }),
       },
       playback: { state: 'playing', elapsed: true, position: Math.min(31536000, Math.max(0, (now - session.startedAt) / 1000)) },
       artwork: { large: logo, largeText: 'Google' },

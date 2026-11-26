@@ -1,6 +1,6 @@
 # OceanVeil
 
-Activity API V2 package for [OceanVeil](https://oceanveil.net/), requiring ChudPresence 2.0.5 or newer.
+Activity API V2 package for [OceanVeil](https://oceanveil.net/), requiring ChudPresence 2.2.0 or newer.
 
 - Shows the current series, episode number and title, episode artwork, play/pause state, playback speed and progress.
 - Labels previews and uses the native preview's duration. When playback ends or the player is unavailable, shows viewing status.

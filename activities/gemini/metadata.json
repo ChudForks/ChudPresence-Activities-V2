@@ -1,0 +1,55 @@
+{
+  "id": "gemini",
+  "name": "Google Gemini",
+  "description": "Show active Google Gemini workspace activity across chats, Gems, Notebooks, image and video creation, Library, Scheduled actions, Daily brief, and Customize pages without reading prompts or responses. An optional setting shows the current chat title.",
+  "version": "1.1.3",
+  "apiVersion": 2,
+  "minExtensionVersion": "2.2.0",
+  "author": { "name": "ChudPresence" },
+  "category": "utilities",
+  "defaultMediaKind": "generic",
+  "presence": { "kind": "generic", "navigationGraceMs": 4000 },
+  "aliases": ["Gemini", "Google AI", "Bard"],
+  "tags": ["ai", "assistant", "chat", "google", "productivity"],
+  "serviceUrl": "https://gemini.google.com/",
+  "matches": ["https://gemini.google.com/*"],
+  "excludeMatches": [
+    "https://gemini.google.com/shopping*",
+    "https://gemini.google.com/u/*/shopping*",
+    "https://gemini.google.com/personalization-settings*",
+    "https://gemini.google.com/u/*/personalization-settings*",
+    "https://gemini.google.com/import*",
+    "https://gemini.google.com/u/*/import*",
+    "https://gemini.google.com/sharing*",
+    "https://gemini.google.com/u/*/sharing*",
+    "https://gemini.google.com/usage*",
+    "https://gemini.google.com/u/*/usage*"
+  ],
+  "entry": "activity.js",
+  "icon": "icon.png",
+  "frames": "top",
+  "network": [],
+  "settings": [
+    { "id": "shareChatTitle", "type": "boolean", "label": "Show the chat title in your status", "default": false }
+  ],
+  "settingsUi": {
+    "hiddenOptions": ["showPaused", "showArtwork"],
+    "statusLabels": {
+      "app": "Google Gemini",
+      "artist": "Workspace",
+      "track": "Activity"
+    }
+  },
+  "pageAccess": {
+    "url": true,
+    "title": { "setting": "shareChatTitle" },
+    "selectors": {
+      "ogSiteName": { "selector": "meta[property=\"og:site_name\"]", "read": "attribute", "attribute": "content" },
+      "ogUrl": { "selector": "meta[property=\"og:url\"]", "read": "attribute", "attribute": "content" },
+      "modeLabel": { "selector": "bard-mode-switcher button", "read": "attribute", "attribute": "aria-label" },
+      "selectedTool": { "selector": "toolbox-drawer .selected-item-gem-button .gds-body-m", "read": "text" },
+      "composerMode": { "selector": "gem-segmented-button.gem-segmented-button-selected", "read": "text" },
+      "tempChatLabel": { "selector": "temp-chat-button button", "read": "attribute", "attribute": "aria-label" }
+    }
+  }
+}

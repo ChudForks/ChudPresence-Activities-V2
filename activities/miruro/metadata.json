@@ -1,0 +1,69 @@
+{
+  "id": "miruro",
+  "name": "Miruro",
+  "description": "Show Miruro anime episodes and movies with artwork and playback progress, plus title pages, history, profile, and public catalog browsing.",
+  "version": "1.1.0",
+  "apiVersion": 2,
+  "minExtensionVersion": "2.2.0",
+  "author": { "name": "ChudPresence" },
+  "category": "video",
+  "defaultMediaKind": "episode",
+  "aliases": ["Miruro TV", "miruro.cx", "miruro.tv", "miruro.to"],
+  "tags": ["anime", "streaming", "video"],
+  "serviceUrl": "https://www.miruro.cx/",
+  "matches": [
+    "https://miruro.cx/*",
+    "https://www.miruro.cx/*",
+    "https://miruro.tv/*",
+    "https://www.miruro.tv/*",
+    "https://miruro.to/*",
+    "https://www.miruro.to/*",
+    "https://strm.cx/*"
+  ],
+  "excludeMatches": [
+    "https://*.miruro.cx/callback*",
+    "https://*.miruro.cx/settings*",
+    "https://*.miruro.tv/callback*",
+    "https://*.miruro.tv/settings*",
+    "https://*.miruro.to/callback*",
+    "https://*.miruro.to/settings*"
+  ],
+  "entry": "activity.js",
+  "icon": "icon.png",
+  "frames": "all",
+  "network": ["https://graphql.anilist.co/*"],
+  "presence": { "kind": "video", "navigationGraceMs": 4000, "logo": "https://avatars.githubusercontent.com/u/157298438?s=512&v=4" },
+  "settingsUi": {
+    "statusLabels": { "app": "Miruro", "artist": "Series", "track": "Episode" }
+  },
+  "pageAccess": {
+    "url": true,
+    "media": true,
+    "queryParameters": ["ep", "embed", "q", "query"],
+    "selectors": {
+      "ogSiteName": { "selector": "meta[property=\"og:site_name\"]", "read": "attribute", "attribute": "content" },
+      "ogTitle": { "selector": "meta[property=\"og:title\"]", "read": "attribute", "attribute": "content" },
+      "ogImage": { "selector": "meta[property=\"og:image\"]", "read": "attribute", "attribute": "content", "all": true },
+      "strmTitle": { "selector": "#app media-player", "read": "attribute", "attribute": "title" },
+      "strmIdlePlay": { "selector": "#app .strmcx-idle-play", "read": "attribute", "attribute": "aria-label" },
+      "cxSeriesTitle": { "selector": "main h1 a", "read": "text" },
+      "cxSeriesHref": { "selector": "main h1 a", "read": "attribute", "attribute": "href" },
+      "cxEpisodeNumber": { "selector": "main [class*=\"_titleRow_\"] [class*=\"_episodeNumber_\"]", "read": "text" },
+      "cxEpisodeTitle": { "selector": "main [class*=\"_titleRow_\"] [class*=\"_titleContainer_\"] > span:last-child", "read": "text" },
+      "cxWatchCover": { "selector": "main img[class*=\"_coverImg_\"]", "read": "attribute", "attribute": "src" },
+      "cxDetailsStats": { "selector": "main [class*=\"_detailsCard_\"] [class*=\"_statRow_\"]", "read": "text", "all": true },
+      "cxAudio": { "selector": "main button[aria-label=\"Language\"]", "read": "text" },
+      "cxInfoTitle": { "selector": "main h1 [class*=\"_titleText_\"]", "read": "text" },
+      "cxInfoCover": { "selector": "main img[alt=\"Cover\"]", "read": "attribute", "attribute": "src" },
+      "tvEpisodeLabel": { "selector": "div:has(> h1) > p > span:first-child", "read": "text" },
+      "tvEpisodeTitle": { "selector": "h1", "read": "text" },
+      "tvSeriesTitle": { "selector": "a.watch-anime-title", "read": "text" },
+      "tvSeriesHref": { "selector": "a.watch-anime-title", "read": "attribute", "attribute": "href" },
+      "tvWatchCover": { "selector": "a[aria-label^=\"About \"] img", "read": "attribute", "attribute": "src" },
+      "tvAudio": { "selector": "button[aria-label=\"Audio\"]", "read": "text" }
+    }
+  },
+  "settings": [
+    { "id": "showBrowsing", "type": "boolean", "label": "Show while browsing Miruro", "default": true }
+  ]
+}

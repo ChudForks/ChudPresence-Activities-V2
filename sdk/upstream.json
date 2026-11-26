@@ -1,42 +1,46 @@
 {
   "repository": "ChudForks/ChudPresence",
-  "revision": "6a2e8bbaaa05fee57dbe5bf118c592a06c52e604",
+  "revision": "66f40239bbcb6cbcec568e6a8a74e576d5bf1b88",
   "files": {
     "ACTIVITY_API_V2.md": {
       "source": "extension/ACTIVITY_API_V2.md",
-      "sha256": "31780fb23de686f465c631c4e66e3927adc92031be094231331a41d6f38a211e"
+      "sha256": "d2fba3c218dc6d89b7078c0b7b65a7b62f4ad37c3a507058ec3bb49c56a30096"
     },
     "schemas/activity-report.schema.json": {
       "source": "schemas/activity-v2-report.schema.json",
-      "sha256": "cbe22c421e28cfa5ae86a175243108371ef3ae6ee8b40ea307a3b7b47edcda7e"
+      "sha256": "6c1aecb325ce3d6b95a812957da526d0fd2fb2bfd86948343a104513e07d7f17"
     },
     "schemas/activity-api-v2.json": {
       "source": "schemas/activity-api-v2.json",
-      "sha256": "26dc32a67d0134a5f548d420b6505a153fcb4d4596b426d06c1ad4cf2112d366"
+      "sha256": "b4ae644f00f2f65ee04943af8d5eeae41d8cf793105079ff3c867abede0fa023"
     },
     "schemas/activity-v2.schema.json": {
       "source": "schemas/activity-v2.schema.json",
-      "sha256": "b61ae1066cb00e635a7a76a146c38e491b1a17ffdb04014d172e24b80c1505a9"
+      "sha256": "1d258d9cf2683bda8f0ed09297a58fa3d91f7834da1b79c72382f2b4f13547d0"
     },
     "schemas/activity-api-v2.d.ts": {
       "source": "schemas/activity-api-v2.d.ts",
-      "sha256": "aaa5f7775b993891390f51e9fd9216b04416880925d786a963f4ed965ada89c0"
+      "sha256": "4bc88a1df03f81e9ef141512596564a6d2ff027a48790c657620a18544a0a091"
     },
     "sdk/activity-validator.js": {
       "source": "extension/core/activity-validator.js",
-      "sha256": "0091136b0dc89120eec8da3016c50473a45e405f8ef8935df63c7621deed9d42"
+      "sha256": "df1b5e55a89a9bcb1f0c306bdae1515de4c1f4195d1befee0ceededc537384ca"
     },
     "sdk/activity-settings.js": {
       "source": "extension/core/activity-settings.js",
-      "sha256": "4ee6c9e8f0b9b1469d98e2443a25fa373cac81d66d68d92937707339a835259b"
+      "sha256": "42469849eca91714f937fbecca4e682b0629bc26cf73ceec9aa71d56186ebfdd"
+    },
+    "sdk/activity-sites.js": {
+      "source": "extension/core/activity-sites.js",
+      "sha256": "b6f632ec84ddba91bdc9f41dfedff1ca5d0d8dd456b232005290c81f4104605e"
     },
     "sdk/activity-contract.generated.js": {
       "source": "extension/core/activity-contract.generated.js",
-      "sha256": "01aa86712504b3f8d43417b9b78a4b0ef4422920aa78cb5a5638ad812b95d522"
+      "sha256": "3a0367f38e85f7c87035c4b1ff8c69e6170b3fdc84958c5c2b92bc734b8b9fa5"
     },
     "sdk/activity-v2-page.js": {
       "source": "extension/core/activity-v2-page.js",
-      "sha256": "1914021c3b6ed253e5dcac9b32735819d22864c37876f663fd82983b810f0c8f"
+      "sha256": "4e7a968479b01d88daba8503e3afbf8f6e820bc72b6d3d1803e089d4e6a6fd62"
     }
   }
 }

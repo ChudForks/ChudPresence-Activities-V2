@@ -1,0 +1,104 @@
+{
+  "id": "claude",
+  "name": "Claude",
+  "description": "Show active Claude workspace activity across chats, incognito chats, Projects, Artifacts, Scheduled tasks, Customize, Claude Code, Cowork, and Design without reading prompts or responses. An optional setting shows the current chat title.",
+  "version": "1.1.3",
+  "apiVersion": 2,
+  "minExtensionVersion": "2.2.0",
+  "author": { "name": "ChudPresence" },
+  "category": "utilities",
+  "defaultMediaKind": "generic",
+  "presence": { "kind": "generic", "navigationGraceMs": 4000 },
+  "aliases": ["Anthropic Claude", "Claude AI", "Claude Code"],
+  "tags": ["ai", "assistant", "chat", "anthropic", "coding", "productivity"],
+  "serviceUrl": "https://claude.ai/",
+  "matches": ["https://claude.ai/*"],
+  "excludeMatches": [
+    "https://claude.ai/login*",
+    "https://claude.ai/logout*",
+    "https://claude.ai/sso-callback*",
+    "https://claude.ai/oauth/*",
+    "https://claude.ai/magic-link*",
+    "https://claude.ai/setup-2fa*",
+    "https://claude.ai/device-code-verify*",
+    "https://claude.ai/settings*",
+    "https://claude.ai/admin-settings*",
+    "https://claude.ai/billing*",
+    "https://claude.ai/pricing*",
+    "https://claude.ai/upgrade*",
+    "https://claude.ai/downgrade*",
+    "https://claude.ai/create*",
+    "https://claude.ai/onboarding*",
+    "https://claude.ai/join*",
+    "https://claude.ai/invites*",
+    "https://claude.ai/referral*",
+    "https://claude.ai/export/*",
+    "https://claude.ai/connect*",
+    "https://claude.ai/org/*",
+    "https://claude.ai/analytics*",
+    "https://claude.ai/account-advisor*",
+    "https://claude.ai/age-verification*",
+    "https://claude.ai/labs-verification*",
+    "https://claude.ai/enterprise*",
+    "https://claude.ai/restricted*",
+    "https://claude.ai/unauthorized*",
+    "https://claude.ai/downloads*",
+    "https://claude.ai/download*"
+  ],
+  "entry": "activity.js",
+  "icon": "icon.png",
+  "frames": "top",
+  "network": [],
+  "settings": [
+    { "id": "shareChatTitle", "type": "boolean", "label": "Show the chat title in your status", "default": false }
+  ],
+  "settingsUi": {
+    "hiddenOptions": ["showPaused", "showArtwork"],
+    "statusLabels": {
+      "app": "Claude",
+      "artist": "Workspace",
+      "track": "Activity"
+    }
+  },
+  "pageAccess": {
+    "url": true,
+    "title": { "setting": "shareChatTitle" },
+    "queryParameters": ["incognito"],
+    "selectors": {
+      "ogSiteName": {
+        "selector": "meta[property=\"og:site_name\"]",
+        "read": "attribute",
+        "attribute": "content"
+      },
+      "appShell": {
+        "selector": "html.cds-root body.chat-ui-core main div:empty",
+        "read": "text"
+      },
+      "sidebarShell": {
+        "selector": "html.cds-root body.chat-ui-core aside.dframe-sidebar[aria-label=\"Sidebar\"]",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "incognitoLabel": {
+        "selector": "html.cds-root body.chat-ui-core button[aria-label=\"Use incognito\"], html.cds-root body.chat-ui-core button[aria-label=\"Exit incognito\"]",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "modelLabel": {
+        "selector": "html.cds-root body.chat-ui-core main button[data-testid=\"model-selector-dropdown\"]",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "codeModelLabel": {
+        "selector": "html.cds-root body.chat-ui-core main button[data-testid=\"environment-row-model\"]",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "designShell": {
+        "selector": "#root a",
+        "read": "attribute",
+        "attribute": "href"
+      }
+    }
+  }
+}

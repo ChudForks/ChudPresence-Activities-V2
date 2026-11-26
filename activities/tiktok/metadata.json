@@ -1,0 +1,196 @@
+{
+  "id": "tiktok",
+  "name": "TikTok",
+  "description": "Show TikTok video, photo post, and LIVE stream playback with creator, caption, and progress, plus For You, Following, Friends, Explore, Short dramas, profiles, search, tags, sounds, Messages, and TikTok Studio browsing.",
+  "version": "1.1.0",
+  "apiVersion": 2,
+  "minExtensionVersion": "2.2.0",
+  "author": { "name": "ChudPresence" },
+  "category": "video",
+  "defaultMediaKind": "video",
+  "presence": { "navigationGraceMs": 4000 },
+  "aliases": ["TikTok Web", "TikTok LIVE"],
+  "tags": ["video", "short-form", "social", "live", "streaming", "browsing"],
+  "serviceUrl": "https://www.tiktok.com/",
+  "matches": ["https://www.tiktok.com/*", "https://tiktok.com/*"],
+  "excludeMatches": [
+    "https://www.tiktok.com/login*",
+    "https://www.tiktok.com/signup*",
+    "https://www.tiktok.com/logout*",
+    "https://www.tiktok.com/auth*",
+    "https://www.tiktok.com/oauth*",
+    "https://www.tiktok.com/passport*",
+    "https://www.tiktok.com/account*",
+    "https://www.tiktok.com/setting*",
+    "https://www.tiktok.com/coin*",
+    "https://www.tiktok.com/wallet*",
+    "https://www.tiktok.com/checkout*",
+    "https://www.tiktok.com/payment*",
+    "https://www.tiktok.com/billing*",
+    "https://www.tiktok.com/verify*",
+    "https://www.tiktok.com/2sv*",
+    "https://www.tiktok.com/404*",
+    "https://www.tiktok.com/download*",
+    "https://tiktok.com/login*",
+    "https://tiktok.com/signup*",
+    "https://tiktok.com/auth*",
+    "https://tiktok.com/setting*",
+    "https://tiktok.com/404*"
+  ],
+  "entry": "activity.js",
+  "icon": "icon.png",
+  "frames": "top",
+  "network": [],
+  "settingsUi": {
+    "hiddenOptions": ["showArtwork"],
+    "statusLabels": {
+      "app": "TikTok",
+      "artist": "Creator / section",
+      "track": "Video / activity"
+    }
+  },
+  "pageAccess": {
+    "url": true,
+    "media": true,
+    "queryParameters": ["q"],
+    "selectors": {
+      "navLogo": {
+        "selector": "a[aria-label=\"Go to TikTok For You feed\"]",
+        "read": "attribute",
+        "attribute": "href"
+      },
+      "appLink": {
+        "selector": "#app a, #root a",
+        "read": "attribute",
+        "attribute": "href"
+      },
+      "exploreCategory": {
+        "selector": "#main-content-explore_page [class*=\"tux-chip--selected\"] button",
+        "read": "text"
+      },
+      "shareTitle": {
+        "selector": "[id^=\"main-content-\"] h1[class*=\"H1ShareTitle\"]",
+        "read": "text"
+      },
+      "shareSubtitle": {
+        "selector": "[id^=\"main-content-\"] h2[class*=\"H2ShareSubTitle\"]:not([class*=\"Thin\"])",
+        "read": "text"
+      },
+      "dramaTitle": {
+        "selector": "[class*=\"DivShortDramaPageContainer\"] h1",
+        "read": "text"
+      },
+      "liveHostName": {
+        "selector": "#tiktok-live-main-container-id .live-room-container [role=\"link\"] p",
+        "read": "text"
+      },
+      "liveHostHref": {
+        "selector": "#tiktok-live-main-container-id .live-room-container [role=\"link\"] a",
+        "read": "attribute",
+        "attribute": "href"
+      },
+      "modalUser": {
+        "selector": "[class*=\"DivDescriptionContentWrapper\"] [class*=\"SpanUniqueId\"]",
+        "read": "text"
+      },
+      "modalUserHref": {
+        "selector": "[class*=\"DivDescriptionContentWrapper\"] a:has([class*=\"SpanUniqueId\"])",
+        "read": "attribute",
+        "attribute": "href"
+      },
+      "modalCaption": {
+        "selector": "[class*=\"DivDescriptionContentWrapper\"] [class*=\"DivDescriptionContentContainer\"]",
+        "read": "text"
+      },
+      "modalMusic": {
+        "selector": "[class*=\"DivDescriptionContentWrapper\"] h4 a",
+        "read": "text"
+      },
+      "card0CreatorText": {
+        "selector": "#column-list-container > article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+        "read": "text"
+      },
+      "card0CreatorHref": {
+        "selector": "#column-list-container > article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+        "read": "attribute",
+        "attribute": "href"
+      },
+      "card0Caption": {
+        "selector": "#column-list-container > article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio)) [class*=\"DivDescriptionContentContainer\"]",
+        "read": "text"
+      },
+      "card0PlayLabel": {
+        "selector": "#column-list-container > article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio)) :is(button[aria-label=\"Pause\"], button[aria-label=\"Play\"])",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "card0Music": {
+        "selector": "#column-list-container > article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio)) a[aria-label^=\"Watch more videos with music \"]",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "card1CreatorText": {
+        "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+        "read": "text"
+      },
+      "card1CreatorHref": {
+        "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+        "read": "attribute",
+        "attribute": "href"
+      },
+      "card1Caption": {
+        "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) [class*=\"DivDescriptionContentContainer\"]",
+        "read": "text"
+      },
+      "card1PlayLabel": {
+        "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is(button[aria-label=\"Pause\"], button[aria-label=\"Play\"])",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "card1Music": {
+        "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) a[aria-label^=\"Watch more videos with music \"]",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "card2CreatorText": {
+        "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+        "read": "text"
+      },
+      "card2CreatorHref": {
+        "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is([class*=\"DivCreatorUsername\"], [class*=\"DivCreatorInfoContainer\"]) a:not([class*=\"Avatar\"])",
+        "read": "attribute",
+        "attribute": "href"
+      },
+      "card2Caption": {
+        "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) [class*=\"DivDescriptionContentContainer\"]",
+        "read": "text"
+      },
+      "card2PlayLabel": {
+        "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) :is(button[aria-label=\"Pause\"], button[aria-label=\"Play\"])",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "card2Music": {
+        "selector": "#column-list-container > article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio):not(article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio) ~ article:has(video, audio)) a[aria-label^=\"Watch more videos with music \"]",
+        "read": "attribute",
+        "attribute": "aria-label"
+      }
+    },
+    "mediaScopes": {
+      "liveRoom": {
+        "container": ".live-room-container",
+        "ancestors": 16,
+        "selectors": {
+          "hostHref": {
+            "selector": "[role=\"link\"] a",
+            "read": "attribute",
+            "attribute": "href"
+          }
+        }
+      }
+    }
+  },
+  "settings": [
+    { "id": "showBrowsing", "type": "boolean", "label": "Show while browsing TikTok", "default": true }
+  ]
+}

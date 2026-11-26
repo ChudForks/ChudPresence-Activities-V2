@@ -1,0 +1,99 @@
+{
+  "id": "grok",
+  "name": "Grok",
+  "description": "Show active Grok workspace activity across chats, private chats, Projects, Imagine, Library, Files, Grok Bot, Skills, Connectors, Automations, and Build without reading prompts or responses. An optional setting shows the current chat title.",
+  "version": "1.1.3",
+  "apiVersion": 2,
+  "minExtensionVersion": "2.2.0",
+  "author": { "name": "ChudPresence" },
+  "category": "utilities",
+  "defaultMediaKind": "generic",
+  "presence": { "kind": "generic", "navigationGraceMs": 4000 },
+  "aliases": ["xAI Grok", "Grok AI", "Grok Imagine"],
+  "tags": ["ai", "assistant", "chat", "xai", "imagine", "productivity"],
+  "serviceUrl": "https://grok.com/",
+  "matches": ["https://grok.com/*"],
+  "excludeMatches": [
+    "https://grok.com/auth*",
+    "https://grok.com/sign-in*",
+    "https://grok.com/sign-up*",
+    "https://grok.com/sign-out*",
+    "https://grok.com/logged-out*",
+    "https://grok.com/check-login*",
+    "https://grok.com/mfa/*",
+    "https://grok.com/tos-gate*",
+    "https://grok.com/unconfirmed-email*",
+    "https://grok.com/account*",
+    "https://grok.com/billing*",
+    "https://grok.com/plans*",
+    "https://grok.com/subscription*",
+    "https://grok.com/supergrok*",
+    "https://grok.com/settings*",
+    "https://grok.com/workspace-settings*",
+    "https://grok.com/team-management*",
+    "https://grok.com/members*",
+    "https://grok.com/usage*",
+    "https://grok.com/finance*",
+    "https://grok.com/deleted-conversations*",
+    "https://grok.com/accept-invitation*",
+    "https://grok.com/refer*",
+    "https://grok.com/report-issue*",
+    "https://grok.com/connect-oauth*",
+    "https://grok.com/connectors-oauth*",
+    "https://grok.com/connectors-admin-consent-relay*",
+    "https://grok.com/user-feature-controls*",
+    "https://grok.com/organization-blocked*",
+    "https://grok.com/bot/download*",
+    "https://grok.com/imagine/download*",
+    "https://grok.com/dev/*"
+  ],
+  "entry": "activity.js",
+  "icon": "icon.png",
+  "frames": "top",
+  "network": [],
+  "settings": [
+    { "id": "shareChatTitle", "type": "boolean", "label": "Show the chat title in your status", "default": false }
+  ],
+  "settingsUi": {
+    "hiddenOptions": ["showPaused", "showArtwork"],
+    "statusLabels": {
+      "app": "Grok",
+      "artist": "Workspace",
+      "track": "Activity"
+    }
+  },
+  "pageAccess": {
+    "url": true,
+    "title": { "setting": "shareChatTitle" },
+    "selectors": {
+      "ogSiteName": {
+        "selector": "meta[property=\"og:site_name\"]",
+        "read": "attribute",
+        "attribute": "content"
+      },
+      "appShell": {
+        "selector": "#grok-app-root #grok-content-area[role=\"main\"] div:empty",
+        "read": "text"
+      },
+      "sidebarShell": {
+        "selector": "#grok-app-root aside#app-sidebar[aria-label=\"App navigation\"]",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "skipLink": {
+        "selector": "body:has(#grok-app-root #grok-content-area[role=\"main\"]) > a",
+        "read": "attribute",
+        "attribute": "href"
+      },
+      "privateLabel": {
+        "selector": "#grok-app-root #grok-content-area button[aria-label=\"Switch to Private Chat\"], #grok-app-root #grok-content-area button[aria-label=\"Exit Private Chat\"]",
+        "read": "attribute",
+        "attribute": "aria-label"
+      },
+      "activeTab": {
+        "selector": "#grok-app-root #grok-content-area [role=\"tablist\"] button[role=\"tab\"][aria-selected=\"true\"]",
+        "read": "text"
+      }
+    }
+  }
+}

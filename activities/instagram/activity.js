@@ -37,6 +37,17 @@
   let browsingContext = null;
   let session = null;
   let lastOutcome = '';
+  // V2 has no settings event, and each read counts toward the sandbox's request
+  // budget, so the browsing switch is read at most every five seconds.
+  const browsingSetting = { on: true, readAt: -Infinity };
+  async function browsingOn() {
+    const now = Date.now();
+    if (now - browsingSetting.readAt >= 5000) {
+      browsingSetting.readAt = now;
+      try { browsingSetting.on = await ChudPresence.settings.get('showBrowsing') !== false; } catch { /* Keep the last value. */ }
+    }
+    return browsingSetting.on;
+  }
   async function clear(reason, evidence = {}) {
     session = null;
     // Log state changes, without captions, creator names or URL values. Repeated
@@ -64,11 +75,15 @@
       (!reelPage ? { key: 'instagram', title: 'Instagram', details: 'On Instagram' } : null);
     browsingContext = browsing?.retainPosts ? browsing : null;
     if (browsing) {
+      // With browsing off, only Reel playback shows.
+      if (!await browsingOn()) { await clear('browsing-off'); return; }
       const now = Date.now();
       if (session?.key !== browsing.key) session = { key: browsing.key, startedAt: now };
       await ChudPresence.report({
         kind: 'generic', focusPolicy: 'foreground', media: { title: browsing.title },
-        display: { name: 'Instagram', details: browsing.details, state: browsing.username ? '@' + browsing.username : '', statusDisplay: 'name' },
+        // Without a profile, the Profile / creator choice shows Instagram instead of nothing.
+        display: { name: 'Instagram', details: browsing.details, state: browsing.username ? '@' + browsing.username : '', statusDisplay: 'name',
+          ...(browsing.username ? {} : { statusFields: { artist: 'name' } }) },
         playback: { state: 'playing', elapsed: true, position: Math.min(31536000, Math.max(0, (now - session.startedAt) / 1000)) },
         artwork: { large: logo, largeText: 'Instagram' },
         buttons: browsing.username ? [{ label: 'View Profile', url: page.origin + '/' + browsing.username + '/' }] : [],

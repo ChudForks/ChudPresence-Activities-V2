@@ -9,12 +9,14 @@ export function catalogSchema(contract) {
   for (const [field, file] of [['entry', 'activity.js'], ['metadata', 'metadata.json'], ['icon', 'icon.png']]) {
     properties[field] = { type: 'string', pattern: `^activities/[a-z0-9-]+/${file.replace('.', '\\.')}\u0024` };
   }
-  for (const field of ['sha256', 'metadataSha256', 'iconSha256']) properties[field] = { type: 'string', pattern: '^[a-f0-9]{64}$' };
+  properties.banner = { type: 'string', pattern: '^activities/[a-z0-9-]+/banner\\.(png|jpg|webp)\u0024' };
+  for (const field of ['sha256', 'metadataSha256', 'iconSha256', 'bannerSha256']) properties[field] = { type: 'string', pattern: '^[a-f0-9]{64}$' };
   return { $schema: 'https://json-schema.org/draft/2020-12/schema', title: 'Programmable Activity V2 catalog', type: 'object',
     additionalProperties: false, required: ['schemaVersion', 'generatedAt', 'activities'], properties: {
       schemaVersion: { const: 1 }, generatedAt: { type: 'string', format: 'date-time' }, activities: { type: 'array', items: {
         type: 'object', additionalProperties: false, required: [...contract.metadataSchema.required, 'metadata', 'sha256', 'metadataSha256'],
-        properties, allOf: [{ if: { required: ['icon'] }, then: { required: ['iconSha256'] } }],
+        properties, allOf: [{ if: { required: ['icon'] }, then: { required: ['iconSha256'] } },
+          { if: { required: ['banner'] }, then: { required: ['bannerSha256'] } }],
       } },
     } };
 }
