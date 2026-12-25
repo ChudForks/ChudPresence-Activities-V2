@@ -1,10 +1,10 @@
 {
   "repository": "ChudForks/ChudPresence",
-  "revision": "66f40239bbcb6cbcec568e6a8a74e576d5bf1b88",
+  "revision": "e14aa57ad291e1ea2aa67ae3fa5e40d333277d5b",
   "files": {
     "ACTIVITY_API_V2.md": {
       "source": "extension/ACTIVITY_API_V2.md",
-      "sha256": "d2fba3c218dc6d89b7078c0b7b65a7b62f4ad37c3a507058ec3bb49c56a30096"
+      "sha256": "be0905c010bf89a59e51a49e91ed7d2cb9ef3c79673a0595f0661b87b20f0921"
     },
     "schemas/activity-report.schema.json": {
       "source": "schemas/activity-v2-report.schema.json",

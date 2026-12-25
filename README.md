@@ -15,7 +15,9 @@ Build programmable Activities for ChudPresence with the sandboxed Activity API V
 | [ChatGPT](activities/chatgpt/README.md) | Shows active ChatGPT chats, Projects, GPTs, creation tools, and workspace pages without reading prompts or responses. An optional setting shows the current chat title. |
 | [Claude](activities/claude/README.md) | Shows active Claude chats, incognito chats, Projects, Artifacts, Scheduled tasks, Customize, Claude Code, Cowork, and Design without reading prompts or responses. An optional setting shows the current chat title. |
 | [Grok](activities/grok/README.md) | Shows active Grok chats, private chats, Projects, Imagine, Library, Files, Grok Bot, Skills, Connectors, Automations, and Build without reading prompts or responses. An optional setting shows the current chat title. |
+| [GitHub](activities/github/README.md) | Shows code, files, commits, issues, pull requests, Actions, releases, discussions, whose profile and repositories you are browsing, notifications, search, and Copilot. Repository names appear only when GitHub confirms they are public. An optional setting shows issue, pull request, and discussion titles. |
 | [TikTok](activities/tiktok/README.md) | Shows TikTok video, photo post, and LIVE stream playback with creator, caption, and progress, plus For You, Following, Friends, Explore, Short dramas, profiles, search, tags, sounds, Messages, and TikTok Studio browsing. |
+| [X.com](activities/x-com/README.md) | Shows the timeline, Explore, search, notifications, lists, communities, Spaces, Grok, whose profile or post you are viewing, and videos you watch with their progress. Protected accounts are never named. An optional setting shows post text and search terms. |
 
 ## Create an Activity
 

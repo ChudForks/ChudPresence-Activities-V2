@@ -1,0 +1,137 @@
+{
+  "id": "x-com",
+  "name": "X.com",
+  "description": "Show what you are doing on X: the timeline, Explore, search, notifications, lists, communities, Spaces, Grok, whose profile or post you are viewing, and videos you watch with their progress. Protected accounts are never named. An optional setting shows post text and search terms.",
+  "version": "1.0.0",
+  "apiVersion": 2,
+  "minExtensionVersion": "2.2.0",
+  "author": { "name": "ChudPresence" },
+  "category": "social",
+  "defaultMediaKind": "generic",
+  "presence": {
+    "navigationGraceMs": 4000,
+    "logo": "https://pbs.twimg.com/profile_images/1955359038532653056/OSHY3ewP_400x400.jpg"
+  },
+  "aliases": ["X", "Twitter", "X (formerly Twitter)"],
+  "tags": ["social", "posts", "video", "browsing", "profiles", "search", "news"],
+  "serviceUrl": "https://x.com/",
+  "matches": ["https://x.com/*"],
+  "excludeMatches": [
+    "https://x.com/login",
+    "https://x.com/login/*",
+    "https://x.com/logout",
+    "https://x.com/logout/*",
+    "https://x.com/signup",
+    "https://x.com/signup/*",
+    "https://x.com/settings",
+    "https://x.com/settings/*",
+    "https://x.com/account/*",
+    "https://x.com/oauth/*",
+    "https://x.com/i/flow/*",
+    "https://x.com/i/jf/onboarding*",
+    "https://x.com/i/account_access*",
+    "https://x.com/i/oauth2/*",
+    "https://x.com/i/premium*",
+    "https://x.com/i/verified*",
+    "https://x.com/i/monetization*",
+    "https://x.com/i/money*",
+    "https://x.com/i/payments*"
+  ],
+  "entry": "activity.js",
+  "icon": "icon.png",
+  "frames": "top",
+  "network": [],
+  "settings": [
+    { "id": "showBrowsing", "type": "boolean", "label": "Show while browsing X", "default": true },
+    { "id": "showAccounts", "type": "boolean", "label": "Show the public accounts whose profiles, posts, and videos you view", "default": true },
+    { "id": "showPostText", "type": "boolean", "label": "Show post text and search terms", "default": false }
+  ],
+  "settingsUi": {
+    "hiddenOptions": ["showArtwork"],
+    "statusLabels": {
+      "app": "X.com",
+      "artist": "Account",
+      "track": "Activity"
+    }
+  },
+  "pageAccess": {
+    "url": true,
+    "media": true,
+    "title": { "setting": "showPostText" },
+    "queryParameters": ["f"],
+    "selectors": {
+      "siteName": {
+        "selector": "meta[property=\"og:site_name\"]",
+        "read": "attribute",
+        "attribute": "content"
+      },
+      "homeLink": {
+        "selector": "a[data-testid=\"AppTabBar_Home_Link\"], a[aria-label=\"X\"]",
+        "read": "attribute",
+        "attribute": "href"
+      },
+      "selectedTab": {
+        "selector": "[data-testid=\"primaryColumn\"] [role=\"tab\"][aria-selected=\"true\"]",
+        "read": "text"
+      },
+      "profileNames": {
+        "selector": "[data-testid=\"UserName\"] div[dir=\"ltr\"] > span",
+        "read": "text",
+        "all": true
+      },
+      "headerName": {
+        "selector": "[data-testid=\"primaryColumn\"] h2[role=\"heading\"]",
+        "read": "text"
+      },
+      "headerHandle": {
+        "selector": "[data-testid=\"primaryColumn\"] h2[role=\"heading\"] ~ div[dir=\"ltr\"] > span",
+        "read": "text"
+      },
+      "profileLocked": {
+        "selector": "[data-testid=\"UserName\"]:has([data-testid=\"icon-lock\"], svg[aria-label=\"Protected account\"]), [data-testid=\"primaryColumn\"] h2[role=\"heading\"]:has([data-testid=\"icon-lock\"], svg[aria-label=\"Protected account\"])",
+        "read": "text"
+      },
+      "postLinks": {
+        "selector": "article[data-testid=\"tweet\"] a:has(> time)",
+        "read": "attribute",
+        "attribute": "href",
+        "all": true
+      },
+      "postAuthors": {
+        "selector": "article[data-testid=\"tweet\"] [data-testid=\"User-Name\"]:not([role=\"link\"] *) > div:first-child a",
+        "read": "text",
+        "all": true
+      },
+      "lockedPostLinks": {
+        "selector": "article[data-testid=\"tweet\"]:has([data-testid=\"icon-lock\"], svg[aria-label=\"Protected account\"]) a:has(> time)",
+        "read": "attribute",
+        "attribute": "href",
+        "all": true
+      },
+      "videoLinks": {
+        "selector": "article[data-testid=\"tweet\"]:has(video) a:has(> time)",
+        "read": "attribute",
+        "attribute": "href",
+        "all": true
+      },
+      "videoAuthors": {
+        "selector": "article[data-testid=\"tweet\"]:has(video) [data-testid=\"User-Name\"]:not([role=\"link\"] *) > div:first-child a",
+        "read": "text",
+        "all": true
+      },
+      "quotedVideoLinks": {
+        "selector": "article[data-testid=\"tweet\"]:has([role=\"link\"] video) a:has(> time)",
+        "read": "attribute",
+        "attribute": "href",
+        "all": true
+      }
+    },
+    "mediaScopes": {
+      "player": {
+        "container": "[data-testid=\"videoPlayer\"]",
+        "ancestors": 8,
+        "selectors": {}
+      }
+    }
+  }
+}

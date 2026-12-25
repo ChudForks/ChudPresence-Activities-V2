@@ -2,7 +2,7 @@
   "id": "claude",
   "name": "Claude",
   "description": "Show active Claude workspace activity across chats, incognito chats, Projects, Artifacts, Scheduled tasks, Customize, Claude Code, Cowork, and Design without reading prompts or responses. An optional setting shows the current chat title.",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "apiVersion": 2,
   "minExtensionVersion": "2.2.0",
   "author": { "name": "ChudPresence" },
@@ -71,26 +71,26 @@
         "attribute": "content"
       },
       "appShell": {
-        "selector": "html.cds-root body.chat-ui-core main div:empty",
+        "selector": "html.cds-root main div:empty",
         "read": "text"
       },
       "sidebarShell": {
-        "selector": "html.cds-root body.chat-ui-core aside.dframe-sidebar[aria-label=\"Sidebar\"]",
+        "selector": "html.cds-root nav[aria-label=\"Sidebar\"], html.cds-root aside[aria-label=\"Sidebar\"]",
         "read": "attribute",
         "attribute": "aria-label"
       },
       "incognitoLabel": {
-        "selector": "html.cds-root body.chat-ui-core button[aria-label=\"Use incognito\"], html.cds-root body.chat-ui-core button[aria-label=\"Exit incognito\"]",
+        "selector": "html.cds-root :is(a, button)[aria-label=\"Use incognito\"], html.cds-root :is(a, button)[aria-label=\"Exit incognito\"]",
         "read": "attribute",
         "attribute": "aria-label"
       },
       "modelLabel": {
-        "selector": "html.cds-root body.chat-ui-core main button[data-testid=\"model-selector-dropdown\"]",
+        "selector": "html.cds-root main button[data-testid=\"model-selector-dropdown\"]",
         "read": "attribute",
         "attribute": "aria-label"
       },
       "codeModelLabel": {
-        "selector": "html.cds-root body.chat-ui-core main button[data-testid=\"environment-row-model\"]",
+        "selector": "html.cds-root main button[data-testid=\"environment-row-model\"]",
         "read": "attribute",
         "attribute": "aria-label"
       },

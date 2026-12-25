@@ -187,7 +187,7 @@
     if (!raw || raw.includes('[redacted')) return '';
     const match = /^(.+) - Claude$/.exec(raw);
     const title = match ? text(match[1]) : '';
-    if (/^(?:claude|new chat|untitled|incognito chat|page not found)$/i.test(title)) return '';
+    if (/^(?:claude|new chat|new session|untitled|incognito chat|page not found)$/i.test(title)) return '';
     return title.slice(0, 128).trim();
   }
 
@@ -411,8 +411,15 @@
     await ChudPresence.log[level](message, detail);
   }
 
+  // Claude serves two designs. The original one names the site in
+  // og:site_name and marks <body> with chat-ui-core; the newer one has
+  // neither. Both keep the design-system root (html.cds-root), <main>, and a
+  // labelled sidebar, which the selectors match in either design. Claude's 404
+  // page has the root but no <main>, sidebar, or incognito toggle, so it is
+  // never ready.
   function isMainAppReady() {
-    if (text(ChudPresence.page.read('ogSiteName')) !== 'Claude') return false;
+    const siteName = text(ChudPresence.page.read('ogSiteName'));
+    if (siteName && siteName !== 'Claude') return false;
     return (
       ChudPresence.page.read('appShell') !== null ||
       ChudPresence.page.read('sidebarShell') !== null ||

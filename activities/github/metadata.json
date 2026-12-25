@@ -1,0 +1,98 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "description": "Show what you are doing on GitHub: code, files, commits, issues, pull requests, Actions, releases, discussions, whose profile and repositories you are browsing, notifications, search, and Copilot. Repository names are shown only when GitHub confirms they are public. An optional setting shows issue, pull request, and discussion titles.",
+  "version": "1.0.0",
+  "apiVersion": 2,
+  "minExtensionVersion": "2.2.0",
+  "author": { "name": "ChudPresence" },
+  "category": "utilities",
+  "defaultMediaKind": "generic",
+  "presence": {
+    "kind": "generic",
+    "navigationGraceMs": 4000,
+    "logo": "https://avatars.githubusercontent.com/u/9919?s=460&v=4"
+  },
+  "aliases": ["GitHub.com", "Git Hub"],
+  "tags": ["coding", "developer", "git", "open-source", "productivity"],
+  "serviceUrl": "https://github.com/",
+  "matches": ["https://github.com/*"],
+  "excludeMatches": [
+    "https://github.com/login",
+    "https://github.com/login/*",
+    "https://github.com/logout",
+    "https://github.com/session",
+    "https://github.com/sessions/*",
+    "https://github.com/signup",
+    "https://github.com/signup/*",
+    "https://github.com/join",
+    "https://github.com/join/*",
+    "https://github.com/password_reset",
+    "https://github.com/password_reset/*",
+    "https://github.com/settings",
+    "https://github.com/settings/*",
+    "https://github.com/account",
+    "https://github.com/account/*",
+    "https://github.com/organizations/*",
+    "https://github.com/enterprises/*",
+    "https://github.com/github-copilot/*",
+    "https://github.com/redeem",
+    "https://github.com/redeem/*",
+    "https://github.com/apps/*",
+    "https://github.com/orgs/*/settings",
+    "https://github.com/orgs/*/settings/*",
+    "https://github.com/orgs/*/billing",
+    "https://github.com/orgs/*/billing/*"
+  ],
+  "entry": "activity.js",
+  "icon": "icon.png",
+  "frames": "top",
+  "network": ["https://api.github.com/repos/*"],
+  "settings": [
+    { "id": "showRepository", "type": "boolean", "label": "Show public repository and profile names", "default": true },
+    { "id": "showTitles", "type": "boolean", "label": "Show issue, pull request, and discussion titles", "default": false }
+  ],
+  "settingsUi": {
+    "hiddenOptions": ["showPaused"],
+    "statusLabels": {
+      "app": "GitHub",
+      "artist": "Repository",
+      "track": "Activity"
+    }
+  },
+  "pageAccess": {
+    "url": true,
+    "title": { "setting": "showTitles" },
+    "queryParameters": ["tab", "type"],
+    "selectors": {
+      "siteName": {
+        "selector": "meta[property=\"og:site_name\"]",
+        "read": "attribute",
+        "attribute": "content"
+      },
+      "homeLink": {
+        "selector": "a[aria-label^=\"Homepage\"], [data-testid=\"top-nav-left\"] > a",
+        "read": "attribute",
+        "attribute": "href"
+      },
+      "pageUrl": {
+        "selector": "meta[property=\"og:url\"]",
+        "read": "attribute",
+        "attribute": "content"
+      },
+      "profileLogin": {
+        "selector": "[itemprop=\"additionalName\"]",
+        "read": "text"
+      },
+      "repoVisibility": {
+        "selector": "[data-testid=\"repo-visibility-label\"]",
+        "read": "text"
+      },
+      "repoLink": {
+        "selector": "[data-testid=\"repo-name-link\"]",
+        "read": "attribute",
+        "attribute": "href"
+      }
+    }
+  }
+}

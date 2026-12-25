@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-19T18:24:39.602Z",
+  "generatedAt": "2026-12-09T16:59:17.761Z",
   "activities": [
     {
       "id": "chatgpt",
@@ -108,7 +108,7 @@
       "id": "claude",
       "name": "Claude",
       "description": "Show active Claude workspace activity across chats, incognito chats, Projects, Artifacts, Scheduled tasks, Customize, Claude Code, Cowork, and Design without reading prompts or responses. An optional setting shows the current chat title.",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "apiVersion": 2,
       "minExtensionVersion": "2.2.0",
       "author": {
@@ -205,26 +205,26 @@
             "attribute": "content"
           },
           "appShell": {
-            "selector": "html.cds-root body.chat-ui-core main div:empty",
+            "selector": "html.cds-root main div:empty",
             "read": "text"
           },
           "sidebarShell": {
-            "selector": "html.cds-root body.chat-ui-core aside.dframe-sidebar[aria-label=\"Sidebar\"]",
+            "selector": "html.cds-root nav[aria-label=\"Sidebar\"], html.cds-root aside[aria-label=\"Sidebar\"]",
             "read": "attribute",
             "attribute": "aria-label"
           },
           "incognitoLabel": {
-            "selector": "html.cds-root body.chat-ui-core button[aria-label=\"Use incognito\"], html.cds-root body.chat-ui-core button[aria-label=\"Exit incognito\"]",
+            "selector": "html.cds-root :is(a, button)[aria-label=\"Use incognito\"], html.cds-root :is(a, button)[aria-label=\"Exit incognito\"]",
             "read": "attribute",
             "attribute": "aria-label"
           },
           "modelLabel": {
-            "selector": "html.cds-root body.chat-ui-core main button[data-testid=\"model-selector-dropdown\"]",
+            "selector": "html.cds-root main button[data-testid=\"model-selector-dropdown\"]",
             "read": "attribute",
             "attribute": "aria-label"
           },
           "codeModelLabel": {
-            "selector": "html.cds-root body.chat-ui-core main button[data-testid=\"environment-row-model\"]",
+            "selector": "html.cds-root main button[data-testid=\"environment-row-model\"]",
             "read": "attribute",
             "attribute": "aria-label"
           },
@@ -237,8 +237,8 @@
       },
       "entry": "activities/claude/activity.js",
       "metadata": "activities/claude/metadata.json",
-      "sha256": "7af40532c9421f9cff55f6bf61b6cf26488eeb66a65c8d3c3f085c578201a286",
-      "metadataSha256": "234818e97a37091a750e3a4d3141be26ce754e494af7830fa4dde956e9ceb613",
+      "sha256": "2de6165b36651d7440b7f08cc3a22592d59224a6dc7a7e77e0e23949d4fa5870",
+      "metadataSha256": "621d920a997c1341623d3112bada576d740f712978fcd8b73de16cd1762b32eb",
       "icon": "activities/claude/icon.png",
       "iconSha256": "7cc4dedd98fdb563e214fbf59994fdd03bb3e1c918a5f5035453253186489b89"
     },
@@ -349,6 +349,140 @@
       "metadataSha256": "056a35ad34223cc4f6d979fd1a3f43137fe1814eb020ba9d9479b997e126d5ea",
       "icon": "activities/gemini/icon.png",
       "iconSha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "Show what you are doing on GitHub: code, files, commits, issues, pull requests, Actions, releases, discussions, whose profile and repositories you are browsing, notifications, search, and Copilot. Repository names are shown only when GitHub confirms they are public. An optional setting shows issue, pull request, and discussion titles.",
+      "version": "1.0.0",
+      "apiVersion": 2,
+      "minExtensionVersion": "2.2.0",
+      "author": {
+        "name": "ChudPresence"
+      },
+      "category": "utilities",
+      "defaultMediaKind": "generic",
+      "presence": {
+        "kind": "generic",
+        "navigationGraceMs": 4000,
+        "logo": "https://avatars.githubusercontent.com/u/9919?s=460&v=4"
+      },
+      "aliases": [
+        "GitHub.com",
+        "Git Hub"
+      ],
+      "tags": [
+        "coding",
+        "developer",
+        "git",
+        "open-source",
+        "productivity"
+      ],
+      "serviceUrl": "https://github.com/",
+      "matches": [
+        "https://github.com/*"
+      ],
+      "excludeMatches": [
+        "https://github.com/login",
+        "https://github.com/login/*",
+        "https://github.com/logout",
+        "https://github.com/session",
+        "https://github.com/sessions/*",
+        "https://github.com/signup",
+        "https://github.com/signup/*",
+        "https://github.com/join",
+        "https://github.com/join/*",
+        "https://github.com/password_reset",
+        "https://github.com/password_reset/*",
+        "https://github.com/settings",
+        "https://github.com/settings/*",
+        "https://github.com/account",
+        "https://github.com/account/*",
+        "https://github.com/organizations/*",
+        "https://github.com/enterprises/*",
+        "https://github.com/github-copilot/*",
+        "https://github.com/redeem",
+        "https://github.com/redeem/*",
+        "https://github.com/apps/*",
+        "https://github.com/orgs/*/settings",
+        "https://github.com/orgs/*/settings/*",
+        "https://github.com/orgs/*/billing",
+        "https://github.com/orgs/*/billing/*"
+      ],
+      "frames": "top",
+      "network": [
+        "https://api.github.com/repos/*"
+      ],
+      "settings": [
+        {
+          "id": "showRepository",
+          "type": "boolean",
+          "label": "Show public repository and profile names",
+          "default": true
+        },
+        {
+          "id": "showTitles",
+          "type": "boolean",
+          "label": "Show issue, pull request, and discussion titles",
+          "default": false
+        }
+      ],
+      "settingsUi": {
+        "hiddenOptions": [
+          "showPaused"
+        ],
+        "statusLabels": {
+          "app": "GitHub",
+          "artist": "Repository",
+          "track": "Activity"
+        }
+      },
+      "pageAccess": {
+        "url": true,
+        "title": {
+          "setting": "showTitles"
+        },
+        "queryParameters": [
+          "tab",
+          "type"
+        ],
+        "selectors": {
+          "siteName": {
+            "selector": "meta[property=\"og:site_name\"]",
+            "read": "attribute",
+            "attribute": "content"
+          },
+          "homeLink": {
+            "selector": "a[aria-label^=\"Homepage\"], [data-testid=\"top-nav-left\"] > a",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "pageUrl": {
+            "selector": "meta[property=\"og:url\"]",
+            "read": "attribute",
+            "attribute": "content"
+          },
+          "profileLogin": {
+            "selector": "[itemprop=\"additionalName\"]",
+            "read": "text"
+          },
+          "repoVisibility": {
+            "selector": "[data-testid=\"repo-visibility-label\"]",
+            "read": "text"
+          },
+          "repoLink": {
+            "selector": "[data-testid=\"repo-name-link\"]",
+            "read": "attribute",
+            "attribute": "href"
+          }
+        }
+      },
+      "entry": "activities/github/activity.js",
+      "metadata": "activities/github/metadata.json",
+      "sha256": "3f4d9912b5ecad4a54258a1d84956be09b633f7230969d130216157fc59d7c10",
+      "metadataSha256": "7067a6c9e060f236497d12120ea2083c1f387fcda46addaabc3f642ac1669e74",
+      "icon": "activities/github/icon.png",
+      "iconSha256": "37d1108cdfbebd2340e152fb8ca44c090e28f7bb4933c243b7586d3260006d4a"
     },
     {
       "id": "google",
@@ -1403,6 +1537,184 @@
       "metadataSha256": "34dca405e2d1b1c93f8d518435b75b2335b8fa3cf18301432ee185f6c3e242dc",
       "icon": "activities/tiktok/icon.png",
       "iconSha256": "d19fdd56b6188d88e2d8e6151f6f622df63a15b9fa79d3b624e67095b7dd75d2"
+    },
+    {
+      "id": "x-com",
+      "name": "X.com",
+      "description": "Show what you are doing on X: the timeline, Explore, search, notifications, lists, communities, Spaces, Grok, whose profile or post you are viewing, and videos you watch with their progress. Protected accounts are never named. An optional setting shows post text and search terms.",
+      "version": "1.0.0",
+      "apiVersion": 2,
+      "minExtensionVersion": "2.2.0",
+      "author": {
+        "name": "ChudPresence"
+      },
+      "category": "social",
+      "defaultMediaKind": "generic",
+      "presence": {
+        "navigationGraceMs": 4000,
+        "logo": "https://pbs.twimg.com/profile_images/1955359038532653056/OSHY3ewP_400x400.jpg"
+      },
+      "aliases": [
+        "X",
+        "Twitter",
+        "X (formerly Twitter)"
+      ],
+      "tags": [
+        "social",
+        "posts",
+        "video",
+        "browsing",
+        "profiles",
+        "search",
+        "news"
+      ],
+      "serviceUrl": "https://x.com/",
+      "matches": [
+        "https://x.com/*"
+      ],
+      "excludeMatches": [
+        "https://x.com/login",
+        "https://x.com/login/*",
+        "https://x.com/logout",
+        "https://x.com/logout/*",
+        "https://x.com/signup",
+        "https://x.com/signup/*",
+        "https://x.com/settings",
+        "https://x.com/settings/*",
+        "https://x.com/account/*",
+        "https://x.com/oauth/*",
+        "https://x.com/i/flow/*",
+        "https://x.com/i/jf/onboarding*",
+        "https://x.com/i/account_access*",
+        "https://x.com/i/oauth2/*",
+        "https://x.com/i/premium*",
+        "https://x.com/i/verified*",
+        "https://x.com/i/monetization*",
+        "https://x.com/i/money*",
+        "https://x.com/i/payments*"
+      ],
+      "frames": "top",
+      "network": [],
+      "settings": [
+        {
+          "id": "showBrowsing",
+          "type": "boolean",
+          "label": "Show while browsing X",
+          "default": true
+        },
+        {
+          "id": "showAccounts",
+          "type": "boolean",
+          "label": "Show the public accounts whose profiles, posts, and videos you view",
+          "default": true
+        },
+        {
+          "id": "showPostText",
+          "type": "boolean",
+          "label": "Show post text and search terms",
+          "default": false
+        }
+      ],
+      "settingsUi": {
+        "hiddenOptions": [
+          "showArtwork"
+        ],
+        "statusLabels": {
+          "app": "X.com",
+          "artist": "Account",
+          "track": "Activity"
+        }
+      },
+      "pageAccess": {
+        "url": true,
+        "media": true,
+        "title": {
+          "setting": "showPostText"
+        },
+        "queryParameters": [
+          "f"
+        ],
+        "selectors": {
+          "siteName": {
+            "selector": "meta[property=\"og:site_name\"]",
+            "read": "attribute",
+            "attribute": "content"
+          },
+          "homeLink": {
+            "selector": "a[data-testid=\"AppTabBar_Home_Link\"], a[aria-label=\"X\"]",
+            "read": "attribute",
+            "attribute": "href"
+          },
+          "selectedTab": {
+            "selector": "[data-testid=\"primaryColumn\"] [role=\"tab\"][aria-selected=\"true\"]",
+            "read": "text"
+          },
+          "profileNames": {
+            "selector": "[data-testid=\"UserName\"] div[dir=\"ltr\"] > span",
+            "read": "text",
+            "all": true
+          },
+          "headerName": {
+            "selector": "[data-testid=\"primaryColumn\"] h2[role=\"heading\"]",
+            "read": "text"
+          },
+          "headerHandle": {
+            "selector": "[data-testid=\"primaryColumn\"] h2[role=\"heading\"] ~ div[dir=\"ltr\"] > span",
+            "read": "text"
+          },
+          "profileLocked": {
+            "selector": "[data-testid=\"UserName\"]:has([data-testid=\"icon-lock\"], svg[aria-label=\"Protected account\"]), [data-testid=\"primaryColumn\"] h2[role=\"heading\"]:has([data-testid=\"icon-lock\"], svg[aria-label=\"Protected account\"])",
+            "read": "text"
+          },
+          "postLinks": {
+            "selector": "article[data-testid=\"tweet\"] a:has(> time)",
+            "read": "attribute",
+            "attribute": "href",
+            "all": true
+          },
+          "postAuthors": {
+            "selector": "article[data-testid=\"tweet\"] [data-testid=\"User-Name\"]:not([role=\"link\"] *) > div:first-child a",
+            "read": "text",
+            "all": true
+          },
+          "lockedPostLinks": {
+            "selector": "article[data-testid=\"tweet\"]:has([data-testid=\"icon-lock\"], svg[aria-label=\"Protected account\"]) a:has(> time)",
+            "read": "attribute",
+            "attribute": "href",
+            "all": true
+          },
+          "videoLinks": {
+            "selector": "article[data-testid=\"tweet\"]:has(video) a:has(> time)",
+            "read": "attribute",
+            "attribute": "href",
+            "all": true
+          },
+          "videoAuthors": {
+            "selector": "article[data-testid=\"tweet\"]:has(video) [data-testid=\"User-Name\"]:not([role=\"link\"] *) > div:first-child a",
+            "read": "text",
+            "all": true
+          },
+          "quotedVideoLinks": {
+            "selector": "article[data-testid=\"tweet\"]:has([role=\"link\"] video) a:has(> time)",
+            "read": "attribute",
+            "attribute": "href",
+            "all": true
+          }
+        },
+        "mediaScopes": {
+          "player": {
+            "container": "[data-testid=\"videoPlayer\"]",
+            "ancestors": 8,
+            "selectors": {}
+          }
+        }
+      },
+      "entry": "activities/x-com/activity.js",
+      "metadata": "activities/x-com/metadata.json",
+      "sha256": "1010577b611c1e185186e975eb8ae6a1b0e90277fdca29672994a0c90642f5c1",
+      "metadataSha256": "3fb4bd29eeba34b5df532a4045e90caadab462cf36ca1f9b4aedd5736a037fb0",
+      "icon": "activities/x-com/icon.png",
+      "iconSha256": "aa18839101d74645fbb25168d85357479c4cc19fbd41c8c508d148e9a06ce953"
     }
   ]
 }
